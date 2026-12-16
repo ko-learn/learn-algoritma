@@ -13,7 +13,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Learn Algoritma',
-			description: "Learn algorithms and data structures in English with JavaScript: Big-O, arrays, hash maps, stacks, queues, binary search, recursion, graphs, and how to spot slow AI-written code.",
+			description: "Learn algorithms and data structures with JavaScript: Big-O, arrays, hash maps, stacks, queues, binary search, recursion, graphs, and how to spot slow AI-written code.",
 			defaultLocale: 'root',
 			locales: { root: { label: 'English', lang: 'en' } },
 			lastUpdated: false,

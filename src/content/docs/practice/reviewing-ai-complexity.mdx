@@ -15,7 +15,7 @@ Agent-written code is usually right for the small example in the prompt. The pro
 
 These three patterns sneak in often because they look neat and short.
 
-```js title="Pola yang perlu dicurigai"
+```js title="Patterns to be suspicious of"
 // 1. Array search inside a loop
 for (const order of orders) {
   const user = users.find((u) => u.id === order.userId);
