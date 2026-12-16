@@ -1,41 +1,41 @@
 ---
-title: Mengenali Kode Lambat dari AI Agent
-description: Mengenali pola O(n²) tersembunyi dalam kode buatan AI dan membuktikannya dengan uji pertumbuhan, yaitu membandingkan jumlah operasi saat input digandakan.
+title: "Spotting Slow Code from an AI Agent"
+description: "Recognize hidden O(n²) patterns in AI-written code and prove them with a growth test, which compares the number of operations when the input is doubled."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Kode buatan agent biasanya benar untuk contoh kecil di prompt. Masalahnya baru muncul saat datanya seribu kali lebih besar. Di bab ini kamu belajar mencurigai kodenya dan membuktikan kecurigaan itu.
+Agent-written code is usually right for the small example in the prompt. The problem only shows up when the data is a thousand times bigger. In this chapter you learn to suspect the code and to prove that suspicion.
 
-![Ilustrasi untuk bab Mengenali Kode Lambat dari AI Agent](../../../assets/chapter-art/practice-reviewing-ai-complexity.svg)
+![Illustration for the chapter Spotting Slow Code from an AI Agent](../../../assets/chapter-art/practice-reviewing-ai-complexity.svg)
 
-## Pola yang perlu dicurigai
+## Patterns to be suspicious of
 
-Tiga pola ini sering menyelinap karena bentuknya kelihatan rapi dan ringkas.
+These three patterns sneak in often because they look neat and short.
 
 ```js title="Pola yang perlu dicurigai"
-// 1. Pencarian di array di dalam loop
+// 1. Array search inside a loop
 for (const order of orders) {
   const user = users.find((u) => u.id === order.userId);
 }
 
-// 2. Cek duplikat dengan includes di dalam loop
+// 2. Duplicate check with includes inside a loop
 const unique = [];
 for (const x of items) {
   if (!unique.includes(x)) unique.push(x);
 }
 
-// 3. Menyalin array di setiap iterasi
+// 3. Copying the array on every iteration
 const total = items.reduce((acc, x) => [...acc, x.price], []);
 ```
 
-Ketiganya O(n²): `find` dan `includes` menyusuri array di setiap putaran, dan spread menyalin seluruh isi `acc` tiap kali. Perbaikannya sudah kamu kenal: bangun `Map` atau `Set` sekali di luar loop, dan pakai `push` alih-alih spread.
+All three are O(n²): `find` and `includes` walk through the array on every round, and spread copies the whole content of `acc` each time. The fixes are ones you already know: build a `Map` or a `Set` once outside the loop, and use `push` instead of spread.
 
-## Uji pertumbuhan
+## A growth test
 
-Jangan cuma percaya mata. Buktikan dengan menggandakan input dan melihat berapa kali lipat jumlah operasinya naik. Rasio sekitar 2 berarti linear, sekitar 4 berarti kuadrat.
+Don't just trust your eyes. Prove it by doubling the input and seeing how many times the number of operations goes up. A ratio of about 2 means linear, and about 4 means quadratic.
 
 ```js
 function dedupeSlow(items) {
@@ -68,23 +68,23 @@ console.log(ratio(dedupeSlow, 1000).toFixed(1), ratio(dedupeFast, 1000).toFixed(
 4.0 2.0
 ```
 
-Rasio 4,0 untuk versi lambat membuktikannya kuadrat. Rasio 2,0 untuk versi `Set` menunjukkan linear. Di praktik kamu bisa mengganti penghitung operasi dengan `performance.now()` pada input besar, asalkan hasilnya diulang.
+A ratio of 4.0 for the slow version proves it is quadratic. A ratio of 2.0 for the `Set` version shows it is linear. In practice you can replace the operation counter with `performance.now()` on large input, as long as the result is repeated.
 
-## Tentukan dulu batas datanya
+## Decide the data limit first
 
-Optimasi hanya perlu kalau datanya memang bisa besar. Fungsi O(n²) untuk daftar sepuluh pilihan menu bukan masalah. Fungsi yang sama untuk sejuta baris pesanan ialah masalah. Tanyakan ke diri sendiri, dan ke agent, berapa data terbesar yang akan sampai ke fungsi ini.
+Optimization is only needed if the data can really get big. An O(n²) function for a list of ten menu options is no problem. The same function for a million order rows is a problem. Ask yourself, and the agent, how much data at most will reach this function.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Tambahkan batas data ke prompt: "Fungsi ini menerima sampai 500.000 elemen. Jelaskan kompleksitasnya dan sertakan uji yang menggandakan input." Lalu jalankan uji itu sendiri, jangan hanya membaca penjelasannya.
+<Aside type="tip" title="If an AI agent does the work">
+Add the data limit to the prompt: "This function receives up to 500,000 elements. Explain its complexity and include a test that doubles the input." Then run that test yourself, don't just read the explanation.
 </Aside>
 
-## Jangan lupa memori dan I/O
+## Don't forget memory and I/O
 
-Kompleksitas waktu bukan satu-satunya sumber masalah. Agent juga sering memuat seluruh berkas ke memori padahal bisa dibaca per baris, atau menjalankan satu query database di dalam loop sehingga seribu baris berarti seribu perjalanan jaringan. Itu pola N+1, dan biayanya jauh lebih besar daripada loop di memori. Saat mereview, ikuti perjalanan datanya: dari mana datang, berapa kali menyentuh disk atau jaringan, dan seberapa banyak yang ditahan sekaligus di memori.
+Time complexity isn't the only source of trouble. Agents also often load a whole file into memory when it could be read line by line, or run one database query inside a loop so a thousand rows means a thousand network trips. That is the N+1 pattern, and its cost is far bigger than a loop in memory. When reviewing, follow the journey of the data: where it comes from, how many times it touches disk or network, and how much is held in memory at once.
 
-## Ringkasan
+## Summary
 
-- `find`, `includes`, dan spread di dalam loop ialah sumber O(n²) yang paling sering.
-- Perbaikan umum: bangun `Map` atau `Set` sekali di luar loop, dan pakai `push` alih-alih spread.
-- Uji pertumbuhan membandingkan operasi pada input n dan 2n: rasio sekitar 2 linear, sekitar 4 kuadrat.
-- Tentukan batas data terbesar dulu, supaya kamu hanya mengoptimalkan yang memang perlu.
+- `find`, `includes`, and spread inside a loop are the most common sources of O(n²).
+- The usual fix: build a `Map` or `Set` once outside the loop, and use `push` instead of spread.
+- A growth test compares operations at input n and 2n: a ratio of about 2 is linear, about 4 is quadratic.
+- Set the biggest data limit first, so you only optimize what really needs it.

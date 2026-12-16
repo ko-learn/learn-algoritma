@@ -1,19 +1,19 @@
 ---
-title: Dasar Rekursi
-description: Memahami rekursi lewat kasus dasar dan langkah rekursif, melihat apa yang terjadi pada call stack, dan mengenali kapan rekursi aman dipakai.
+title: "Recursion Basics"
+description: "Understand recursion through the base case and the recursive step, see what happens on the call stack, and recognize when recursion is safe to use."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Rekursi ialah fungsi yang memanggil dirinya sendiri untuk menyelesaikan versi yang lebih kecil dari masalah yang sama. Kuncinya ada dua: kapan berhenti, dan bagaimana mengecil.
+Recursion is a function that calls itself to solve a smaller version of the same problem. There are two keys: when to stop, and how to get smaller.
 
-![Ilustrasi untuk bab Dasar Rekursi](../../../assets/chapter-art/recursion-recursion-basics.svg)
+![Illustration for the chapter Recursion Basics](../../../assets/chapter-art/recursion-recursion-basics.svg)
 
-## Kasus dasar dan langkah rekursif
+## The base case and the recursive step
 
-Setiap fungsi rekursif butuh kasus dasar, yaitu situasi paling sederhana yang jawabannya langsung diketahui, dan langkah rekursif yang memperkecil masalah menuju kasus dasar tadi. Faktorial dari n ialah n dikali faktorial dari n-1, dan faktorial dari 1 ialah 1.
+Every recursive function needs a base case, the simplest situation whose answer is known right away, and a recursive step that shrinks the problem toward that base case. The factorial of n is n times the factorial of n-1, and the factorial of 1 is 1.
 
 ```js
 function factorial(n) {
@@ -28,11 +28,11 @@ console.log(factorial(5), factorial(10));
 120 3628800
 ```
 
-Waktu `factorial(5)` jalan, ia menunggu `factorial(4)`, yang menunggu `factorial(3)`, dan seterusnya sampai `factorial(1)` menjawab. Lalu jawaban-jawaban itu dikalikan satu per satu dalam perjalanan kembali.
+When `factorial(5)` runs, it waits for `factorial(4)`, which waits for `factorial(3)`, and so on until `factorial(1)` answers. Then those answers are multiplied one by one on the way back.
 
-## Call stack punya batas
+## The call stack has a limit
 
-Setiap panggilan yang belum selesai disimpan di call stack, dan ukuran tumpukan itu terbatas. Rekursi tanpa kasus dasar yang tercapai akan memenuhi tumpukan sampai JavaScript melempar `RangeError`.
+Every call that isn't finished yet is kept on the call stack, and the size of that stack is limited. Recursion whose base case is never reached fills the stack until JavaScript throws a `RangeError`.
 
 ```js
 function down(n) {
@@ -50,11 +50,11 @@ try {
 true Maximum call stack size exceeded
 ```
 
-Jadi rekursi pada data yang kedalamannya bisa mencapai puluhan ribu, misalnya daftar yang sangat panjang, berisiko meluap. Untuk kasus seperti itu pakai loop dengan stack buatan sendiri.
+So recursion on data whose depth can reach tens of thousands, for example a very long list, risks overflowing. For a case like that, use a loop with a stack you build yourself.
 
-## Rekursi cocok untuk data bersarang
+## Recursion suits nested data
 
-Rekursi paling alami dipakai untuk data yang bentuknya berulang: folder di dalam folder, komentar yang dibalas komentar, atau array di dalam array. Meratakan array bersarang menjadi contoh yang ringkas.
+Recursion is most natural for data with a repeating shape: folders inside folders, comments replying to comments, or arrays inside arrays. Flattening a nested array makes a compact example.
 
 ```js
 function flatten(items) {
@@ -68,19 +68,19 @@ console.log(flatten([1, [2, [3, [4]], 5]]));
 [ 1, 2, 3, 4, 5 ]
 ```
 
-Tiap elemen yang berupa array dikirim lagi ke `flatten`, dan elemen biasa dibungkus jadi array satu isi. Kasus dasarnya tersirat: array yang nggak mengandung array lain nggak memicu panggilan baru.
+Every element that is an array is sent into `flatten` again, and ordinary elements are wrapped into a one-item array. The base case is implied: an array that contains no other arrays triggers no new call.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Saat agent menulis fungsi rekursif, periksa dua hal: apakah kasus dasarnya benar-benar tercapai untuk semua input, dan seberapa dalam data terburuk di production. Uji dengan input kosong dan input yang sangat dalam.
+<Aside type="tip" title="If an AI agent does the work">
+When an agent writes a recursive function, check two things: is the base case really reached for every input, and how deep is the worst data in production. Test with empty input and with very deep input.
 </Aside>
 
-## Rekursi ekor dan alternatifnya
+## Tail recursion and its alternatives
 
-Beberapa bahasa mengoptimalkan rekursi ekor, yaitu panggilan rekursif yang jadi hal terakhir yang dikerjakan fungsi, sehingga tumpukan nggak bertambah. Node.js nggak melakukannya, jadi jangan mengandalkannya. Kalau kedalaman bisa besar, tulis ulang dengan loop dan stack sendiri. Hasilnya sama, tapi batasnya ditentukan oleh memori biasa, bukan oleh ukuran call stack.
+Some languages optimize tail recursion, a recursive call that is the last thing the function does, so the stack doesn't grow. Node.js doesn't do that, so don't rely on it. If the depth can be big, rewrite it with a loop and your own stack. The result is the same, but the limit is set by ordinary memory, not by the size of the call stack.
 
-## Ringkasan
+## Summary
 
-- Fungsi rekursif butuh kasus dasar dan langkah yang memperkecil masalah.
-- Setiap panggilan memakai call stack, dan tumpukan yang penuh melempar `RangeError`.
-- Rekursi cocok untuk data bersarang seperti folder, komentar, dan array di dalam array.
-- Untuk kedalaman yang sangat besar, ganti dengan loop dan stack buatan sendiri.
+- A recursive function needs a base case and a step that shrinks the problem.
+- Every call uses the call stack, and a full stack throws a `RangeError`.
+- Recursion suits nested data like folders, comments, and arrays inside arrays.
+- For very large depth, replace it with a loop and your own stack.

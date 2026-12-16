@@ -1,17 +1,17 @@
 ---
-title: Memoization dan Pengantar Dynamic Programming
-description: Mengubah rekursi eksponensial menjadi linear dengan menyimpan hasil sub-masalah, lalu menyusunnya dari bawah ke atas pada soal koin minimum.
+title: "Memoization and an Introduction to Dynamic Programming"
+description: "Turn exponential recursion into linear time by storing the results of subproblems, then build it bottom-up on the minimum coin problem."
 sidebar:
   order: 1
 ---
 
-Banyak masalah memecah jadi sub-masalah yang sama dan dihitung berulang. Dynamic programming menyimpan jawaban sub-masalah itu supaya tiap sub-masalah cukup dihitung sekali.
+Many problems break into the same subproblems and compute them again and again. Dynamic programming stores the answers to those subproblems so each one only needs to be computed once.
 
-![Ilustrasi untuk bab Memoization dan Pengantar Dynamic Programming](../../../assets/chapter-art/practice-dynamic-programming-intro.svg)
+![Illustration for the chapter Memoization and an Introduction to Dynamic Programming](../../../assets/chapter-art/practice-dynamic-programming-intro.svg)
 
-## Rekursi yang menghitung ulang
+## Recursion that recomputes
 
-Deret Fibonacci mudah ditulis rekursif, tapi tiap panggilan memanggil dua anaknya yang menghitung sebagian besar hal yang sama. Jumlah panggilannya tumbuh eksponensial. Contoh ini membandingkannya dengan versi yang mencatat hasil di `Map`.
+The Fibonacci sequence is easy to write recursively, but each call calls its two children, which compute most of the same things. The number of calls grows exponentially. This example compares it with a version that records results in a `Map`.
 
 ```js
 let naiveCalls = 0;
@@ -40,13 +40,13 @@ console.log(fibMemo(20), memoCalls);
 6765 39
 ```
 
-Hasilnya sama, tapi 21.891 panggilan turun jadi 39. Untuk n = 40, versi pertama butuh lebih dari 300 juta panggilan, tapi versi memo tetap sekitar 80.
+The result is the same, but 21,891 calls drop to 39. For n = 40, the first version needs more than 300 million calls, while the memoized version stays at about 80.
 
-## Dari atas ke bawah, atau sebaliknya
+## Top-down, or the reverse
 
-Yang barusan disebut memoization: rekursi biasa yang ditambah catatan. Alternatifnya ialah bottom-up, yaitu mengisi tabel dari sub-masalah terkecil ke yang terbesar memakai loop. Versi ini bebas dari batas call stack.
+What we just did is called memoization: ordinary recursion with notes added. The alternative is bottom-up, which fills a table from the smallest subproblem to the biggest with a loop. This version is free of the call stack limit.
 
-Soal koin minimum cocok sebagai contoh. Diberi pecahan koin dan sejumlah uang, berapa koin paling sedikit yang dibutuhkan? Tabel `dp[a]` menyimpan jawaban untuk jumlah `a`.
+The minimum coin problem is a good example. Given coin values and an amount of money, what is the fewest coins needed? The table `dp[a]` stores the answer for amount `a`.
 
 ```js
 function minCoins(coins, amount) {
@@ -71,19 +71,19 @@ console.log(minCoins([1, 3, 4], 6));
 2
 ```
 
-Hasil ketiga menunjukkan kenapa soal ini nggak bisa diselesaikan dengan "ambil koin terbesar dulu". Untuk 6 dengan koin 1, 3, dan 4, cara serakah memberi 4 + 1 + 1 (tiga koin), padahal jawaban terbaiknya 3 + 3 (dua koin). Tabel memeriksa semua kemungkinan secara sistematis.
+The third result shows why this problem can't be solved by "take the biggest coin first". For 6 with coins 1, 3, and 4, the greedy way gives 4 + 1 + 1 (three coins), while the best answer is 3 + 3 (two coins). The table checks every possibility systematically.
 
-## Kapan dynamic programming cocok
+## When dynamic programming fits
 
-Cari dua ciri: soalnya bisa dipecah menjadi sub-masalah yang bentuknya sama, dan sub-masalah itu muncul berulang. Kalau salah satunya nggak ada, memoization nggak membantu. Biaya bottom-up di atas ialah O(jumlah uang × jumlah jenis koin).
+Look for two signs: the problem can be split into subproblems of the same shape, and those subproblems show up repeatedly. If either one is missing, memoization doesn't help. The cost of the bottom-up version above is O(amount × number of coin types).
 
-## Batas memoization
+## The limits of memoization
 
-Memoization menukar memori dengan waktu, jadi catatannya bisa membengkak. Fungsi yang dipanggil dengan banyak argumen berbeda akan menyimpan semuanya, dan `Map` yang nggak pernah dibersihkan menjadi kebocoran memori yang pelan. Pertimbangkan juga apakah fungsinya murni: hasil yang disimpan hanya benar kalau input yang sama selalu menghasilkan output yang sama. Fungsi yang membaca jam atau database nggak cocok dicatat begitu saja.
+Memoization trades memory for time, so the notes can balloon. A function called with many different arguments will store all of them, and a `Map` that is never cleaned becomes a slow memory leak. Consider whether the function is pure, too: a stored result is only correct if the same input always gives the same output. A function that reads the clock or a database isn't suited to being cached this way.
 
-## Ringkasan
+## Summary
 
-- Rekursi yang menghitung sub-masalah sama berulang bisa tumbuh eksponensial.
-- Memoization menyimpan hasil tiap sub-masalah dalam `Map` sehingga dihitung sekali.
-- Bottom-up mengisi tabel dengan loop dan bebas dari batas call stack.
-- Strategi serakah belum tentu optimal, tapi dynamic programming memeriksa semua kemungkinan secara terstruktur.
+- Recursion that recomputes the same subproblems can grow exponentially.
+- Memoization stores the result of each subproblem in a `Map` so it is computed once.
+- Bottom-up fills a table with a loop and is free of the call stack limit.
+- A greedy strategy isn't always optimal, but dynamic programming checks every possibility in a structured way.

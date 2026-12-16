@@ -1,19 +1,19 @@
 ---
-title: Mencari Teks dalam Teks
-description: Dari pencarian sederhana sampai ide di balik algoritma yang lebih cepat, termasuk kenapa mencari substring bisa lambat dan kapan metode bawaan sudah cukup.
+title: "Finding Text in Text"
+description: "From simple search to the idea behind faster algorithms, including why searching for a substring can be slow and when the built-in methods are enough."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Mencari kata dalam dokumen terasa sepele, dan untuk sebagian besar kasus metode bawaan sudah cukup. Tapi memahami cara kerjanya menjelaskan kenapa sebagian pencarian terasa lambat, dan kapan perlu cara lain.
+Finding a word in a document feels trivial, and for most cases the built-in methods are enough. But understanding how it works explains why some searches feel slow, and when you need another way.
 
-![Ilustrasi untuk bab Mencari Teks dalam Teks](../../../assets/chapter-art/searching-string-matching.svg)
+![Illustration for the chapter Finding Text in Text](../../../assets/chapter-art/searching-string-matching.svg)
 
-## Pencarian naif
+## The naive search
 
-Cara paling lugas: geser pola satu posisi demi satu, dan di tiap posisi bandingkan karakter satu per satu. Kita tambahkan penghitung supaya jumlah perbandingannya terlihat.
+The most direct way: slide the pattern one position at a time, and at each position compare the characters one by one. We add a counter so the number of comparisons is visible.
 
 ```js
 function naiveSearch(text, pattern) {
@@ -39,17 +39,17 @@ console.log(naiveSearch('aaaaaaaaaaaaaaaaaaab', 'aaaaab'));
 { index: 14, comparisons: 90 }
 ```
 
-Pada teks biasa, perbandingannya sedikit karena kebanyakan posisi langsung gagal di karakter pertama. Pada teks yang repetitif, seperti banyak huruf `a`, hampir tiap posisi cocok sampai hampir akhir sebelum gagal, sehingga jumlahnya melonjak. Kasus terburuknya sebanding dengan panjang teks dikali panjang pola.
+On ordinary text there are few comparisons, because most positions fail right at the first character. On repetitive text, like a lot of the letter `a`, almost every position matches until nearly the end before failing, so the count jumps. The worst case is proportional to the text length times the pattern length.
 
-## Ide di balik algoritma lebih cepat
+## The idea behind faster algorithms
 
-Algoritma seperti KMP dan Boyer-Moore menghindari perbandingan yang terbuang. KMP menyimpan tabel yang memberi tahu seberapa jauh pola bisa digeser tanpa membandingkan ulang karakter yang sudah cocok. Boyer-Moore membandingkan dari belakang pola dan sering melompat beberapa karakter sekaligus. Hasilnya waktu yang sebanding dengan panjang teks, bukan hasil kali.
+Algorithms like KMP and Boyer-Moore avoid wasted comparisons. KMP keeps a table that tells it how far the pattern can be shifted without comparing characters that already matched again. Boyer-Moore compares from the back of the pattern and often jumps several characters at once. The result is time proportional to the text length, not a product.
 
-Kamu jarang perlu menulisnya sendiri, tapi ide umumnya berguna: informasi dari percobaan yang gagal bisa dipakai supaya nggak mengulang pekerjaan.
+You rarely need to write them yourself, but the general idea is useful: information from a failed attempt can be used so you don't repeat work.
 
-## Metode bawaan sudah cepat
+## The built-in methods are already fast
 
-Untuk pencarian sekali jalan di JavaScript, `includes` dan `indexOf` sudah dioptimalkan oleh mesinnya. Jangan menulis ulang kecuali kamu mengukur bahwa itu bottleneck.
+For a one-off search in JavaScript, `includes` and `indexOf` are already optimized by the engine. Don't rewrite them unless you measured that they are the bottleneck.
 
 ```js
 const text = 'the quick brown fox jumps over the lazy dog';
@@ -64,19 +64,19 @@ false
 [ 0, 31 ]
 ```
 
-`matchAll` dengan ekspresi reguler menemukan semua kemunculan sekaligus beserta posisinya. Untuk banyak pencarian pada teks yang sama, membangun indeks sekali lalu mencari berulang jauh lebih murah daripada memindai teks berulang kali.
+`matchAll` with a regular expression finds every occurrence at once, together with its position. For many searches on the same text, building an index once and then searching repeatedly is far cheaper than scanning the text again and again.
 
-## Banyak pola, banyak dokumen
+## Many patterns, many documents
 
-Kalau kamu mencari ribuan kata sekaligus atau mencari di jutaan dokumen, pemindaian biasa nggak cukup. Di situ struktur seperti trie, indeks terbalik, atau mesin pencari khusus yang bekerja. Pelajaran dari bab hash map berlaku lagi: biaya dipindahkan dari saat mencari ke saat menyiapkan indeks.
+If you search for thousands of words at once or search across millions of documents, plain scanning isn't enough. That is where structures like a trie, an inverted index, or a dedicated search engine do the work. The lesson from the hash map chapter applies again: the cost moves from search time to the time you prepare the index.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent menulis pencarian sendiri di dalam loop pada data besar, tanyakan apakah metode bawaan atau indeks sudah cukup. Uji dengan input repetitif seperti string panjang berisi satu huruf, karena di situlah pencarian naif melambat.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent writes its own search inside a loop on big data, ask whether a built-in method or an index is enough. Test with repetitive input like a long string of one letter, because that is where the naive search slows down.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Pencarian naif menggeser pola per posisi, dan kasus terburuknya panjang teks dikali panjang pola.
-- Teks repetitif memicu kasus terburuk itu.
-- KMP dan Boyer-Moore memakai informasi percobaan gagal supaya nggak mengulang perbandingan.
-- Metode bawaan sudah cepat, dan untuk banyak pencarian, bangun indeks dulu.
+- The naive search slides the pattern position by position, and its worst case is text length times pattern length.
+- Repetitive text triggers that worst case.
+- KMP and Boyer-Moore use information from failed attempts so they don't repeat comparisons.
+- Built-in methods are already fast, and for many searches, build an index first.

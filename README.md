@@ -1,6 +1,6 @@
 # Learn Algoritma
 
-An Indonesian-language website: Algoritma dan struktur data. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
+An English-language website: Algoritma dan struktur data. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The site is published at https://ko-learn.github.io/learn-algoritma/.
 
@@ -23,12 +23,12 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 
 | Folder | Topics |
 |---|---|
-| `getting-started/` | Big-O, Cara Mengukur Pertumbuhan, Mengukur Biaya Nyata |
-| `structures/` | Array, Set, dan Map, Stack dan Queue, Heap dan Priority Queue |
-| `searching/` | Binary Search, Mengurutkan Data, Mencari Teks dalam Teks |
-| `patterns/` | Two Pointers dan Sliding Window, Pola Hash Map, Algoritma Greedy |
-| `recursion/` | Dasar Rekursi, Pohon dan Graf dengan BFS dan DFS, Backtracking |
-| `practice/` | Memoization dan Pengantar Dynamic Programming, Mengenali Kode Lambat dari AI Agent |
+| `getting-started/` | Big-O: Measuring Growth, Measuring the Real Cost |
+| `structures/` | Arrays, Sets, and Maps, Stacks and Queues, Heaps and Priority Queues |
+| `searching/` | Binary Search, Sorting Data, Finding Text in Text |
+| `patterns/` | Two Pointers and Sliding Window, Hash Map Patterns, Greedy Algorithms |
+| `recursion/` | Recursion Basics, Trees and Graphs with BFS and DFS, Backtracking |
+| `practice/` | Memoization and an Introduction to Dynamic Programming, Spotting Slow Code from an AI Agent |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.
 

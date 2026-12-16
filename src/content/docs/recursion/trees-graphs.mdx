@@ -1,17 +1,17 @@
 ---
-title: Pohon dan Graf dengan BFS dan DFS
-description: Menelusuri pohon dan graf dengan DFS rekursif dan BFS berbasis queue, termasuk mencari jalur terpendek dan menghindari loop tak berujung pada graf bersiklus.
+title: "Trees and Graphs with BFS and DFS"
+description: "Walk trees and graphs with recursive DFS and queue-based BFS, including finding the shortest path and avoiding endless loops on graphs with cycles."
 sidebar:
   order: 2
 ---
 
-Pohon dan graf ada di mana-mana: struktur folder, dependensi paket, peta jalan, dan hubungan antar-pengguna. Dua cara menelusurinya, DFS dan BFS, cukup untuk sebagian besar kebutuhan.
+Trees and graphs are everywhere: folder structures, package dependencies, road maps, and relationships between users. Two ways of walking them, DFS and BFS, cover most needs.
 
-![Ilustrasi untuk bab Pohon dan Graf dengan BFS dan DFS](../../../assets/chapter-art/recursion-trees-graphs.svg)
+![Illustration for the chapter Trees and Graphs with BFS and DFS](../../../assets/chapter-art/recursion-trees-graphs.svg)
 
-## Pohon dan DFS
+## Trees and DFS
 
-Pohon ialah graf tanpa siklus yang tiap simpulnya punya anak. DFS (depth-first search) turun sedalam mungkin ke satu cabang sebelum pindah ke cabang lain, dan cocok ditulis dengan rekursi.
+A tree is a graph with no cycles where each node has children. DFS (depth-first search) goes as deep as possible down one branch before moving to another, and it is a natural fit for recursion.
 
 ```js
 const tree = {
@@ -37,11 +37,11 @@ console.log(sum(tree), depth(tree));
 10 3
 ```
 
-Setiap simpul dikunjungi sekali, jadi biayanya O(n) untuk n simpul.
+Every node is visited once, so the cost is O(n) for n nodes.
 
-## Graf dan BFS
+## Graphs and BFS
 
-Graf umumnya disimpan sebagai daftar tetangga. BFS (breadth-first search) menelusuri lapis demi lapis memakai queue: semua tetangga langsung dulu, lalu tetangga mereka. Karena itu BFS menemukan jalur dengan jumlah langkah paling sedikit.
+Graphs are usually stored as an adjacency list. BFS (breadth-first search) walks layer by layer using a queue: all the direct neighbors first, then their neighbors. Because of that, BFS finds the path with the fewest steps.
 
 ```js
 const graph = {
@@ -77,11 +77,11 @@ console.log(shortest(graph, 'A', 'F').join(' > '));
 A > B > D > F
 ```
 
-Ada tiga langkah dari A ke F, dan BFS menjamin nggak ada jalur yang lebih pendek. Himpunan `visited` mencegah satu simpul diproses berkali-kali.
+There are three steps from A to F, and BFS guarantees there is no shorter path. The `visited` set stops a node from being processed many times.
 
-## Siklus butuh catatan kunjungan
+## Cycles need a visit record
 
-Pada graf yang bisa berputar, DFS tanpa catatan kunjungan akan berputar selamanya. Selalu simpan simpul yang sudah dikunjungi.
+On a graph that can loop, DFS with no visit record will spin forever. Always keep the nodes that have been visited.
 
 ```js
 const cyclic = { A: ['B'], B: ['C'], C: ['A', 'D'], D: [] };
@@ -101,17 +101,17 @@ console.log([...reachable(cyclic, 'A')].join(','));
 A,B,C,D
 ```
 
-Siklus A, B, C kembali ke A, tapi `seen` menghentikan putaran itu. Biaya total pada graf ialah O(V + E): jumlah simpul ditambah jumlah sisi.
+The cycle A, B, C goes back to A, but `seen` stops that loop. The total cost on a graph is O(V + E): the number of nodes plus the number of edges.
 
-## Memilih antara BFS dan DFS
+## Choosing between BFS and DFS
 
-Pilih BFS kalau kamu butuh jalur terpendek dalam jumlah langkah, atau kalau jawabannya kemungkinan dekat dari titik awal. Pilih DFS kalau kamu perlu menjelajahi seluruh cabang, misalnya menghitung total ukuran folder, mencari semua kombinasi, atau mendeteksi siklus. Memorinya juga berbeda. BFS menyimpan seluruh lapisan terluar sekaligus, yang bisa besar pada graf yang melebar. DFS cuma menyimpan satu jalur aktif, tapi bisa meluapkan call stack pada graf yang sangat dalam. Untuk graf berbobot, misalnya jalan dengan jarak berbeda, BFS biasa belum cukup dan kamu butuh algoritma seperti Dijkstra.
+Choose BFS when you need the shortest path in number of steps, or when the answer is likely close to the starting point. Choose DFS when you need to explore whole branches, for example adding up the total size of a folder, finding all combinations, or detecting a cycle. Memory differs too. BFS keeps the whole outermost layer at once, which can be big on a graph that widens. DFS only keeps one active path, but can overflow the call stack on a very deep graph. For a weighted graph, for example roads with different distances, plain BFS isn't enough and you need an algorithm like Dijkstra.
 
-Contoh yang kamu pakai sehari-hari: `npm install` menelusuri graf dependensi, dan `git log` menelusuri graf commit. Kalau ada siklus dependensi, penelusuran yang naif akan berputar tanpa henti, dan itulah alasan catatan kunjungan tadi penting.
+Examples you use every day: `npm install` walks a dependency graph, and `git log` walks a commit graph. If there is a dependency cycle, a naive walk would spin without end, and that is why the visit record above matters.
 
-## Ringkasan
+## Summary
 
-- DFS turun sedalam mungkin lebih dulu dan cocok ditulis rekursif. BFS memakai queue dan menelusuri lapis demi lapis.
-- BFS menemukan jalur dengan jumlah langkah paling sedikit.
-- Pada graf yang bisa bersiklus, simpan simpul yang sudah dikunjungi.
-- Biaya penelusuran graf ialah O(V + E).
+- DFS goes as deep as possible first and suits a recursive write-up. BFS uses a queue and walks layer by layer.
+- BFS finds the path with the fewest steps.
+- On a graph that can have cycles, keep the nodes already visited.
+- The cost of walking a graph is O(V + E).

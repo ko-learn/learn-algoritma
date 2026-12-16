@@ -1,19 +1,19 @@
 ---
-title: Two Pointers dan Sliding Window
-description: Dua pola yang mengubah loop bersarang O(n²) menjadi satu lintasan O(n), lewat contoh mencari pasangan berjumlah tertentu dan jendela terbaik di sebuah daftar.
+title: "Two Pointers and Sliding Window"
+description: "Two patterns that turn an O(n²) nested loop into a single O(n) pass, through examples of finding a pair with a given sum and the best window in a list."
 sidebar:
   order: 1
 ---
 
-Banyak soal yang kelihatannya butuh loop di dalam loop ternyata bisa diselesaikan dalam satu lintasan. Dua pola yang paling sering membantu ialah two pointers dan sliding window.
+Many problems that look like they need a loop inside a loop can be solved in one pass. The two patterns that help most often are two pointers and the sliding window.
 
-![Ilustrasi untuk bab Two Pointers dan Sliding Window](../../../assets/chapter-art/patterns-two-pointers-sliding-window.svg)
+![Illustration for the chapter Two Pointers and Sliding Window](../../../assets/chapter-art/patterns-two-pointers-sliding-window.svg)
 
 ## Two pointers
 
-Idenya: pasang dua penunjuk di posisi yang berbeda lalu gerakkan sesuai kondisi, supaya kamu nggak perlu mencoba semua pasangan. Pola ini cocok untuk data yang terurut. Contohnya mencari dua angka yang jumlahnya sama dengan target.
+The idea: put two pointers at different positions and move them according to a condition, so you don't have to try every pair. This pattern suits sorted data. An example is finding two numbers whose sum equals a target.
 
-Satu penunjuk mulai dari ujung kiri dan satunya dari ujung kanan. Kalau jumlahnya terlalu kecil, geser kiri ke kanan. Kalau terlalu besar, geser kanan ke kiri.
+One pointer starts at the left end and the other at the right end. If the sum is too small, move the left one to the right. If it is too big, move the right one to the left.
 
 ```js
 function pairSum(sorted, target) {
@@ -37,11 +37,11 @@ console.log(pairSum([1, 3, 4, 6, 8, 11], 100));
 null
 ```
 
-Tiap langkah menggeser satu penunjuk, jadi totalnya paling banyak n langkah, bukan n² pasangan.
+Each step moves one pointer, so the total is at most n steps, not n² pairs.
 
 ## Sliding window
 
-Sliding window dipakai untuk soal tentang potongan berurutan, seperti "jumlah terbesar dari tiga angka berurutan". Daripada menjumlahkan ulang tiap potongan, geser jendelanya: tambahkan elemen yang masuk dan kurangi elemen yang keluar.
+The sliding window is used for problems about consecutive pieces, like "the largest sum of three consecutive numbers". Instead of adding up every piece again, slide the window: add the element that comes in and subtract the element that goes out.
 
 ```js
 function maxWindow(nums, k) {
@@ -62,11 +62,11 @@ console.log(maxWindow([2, 1, 5, 1, 3, 2], 3));
 9
 ```
 
-Jendela terbaik ialah 5, 1, 3 dengan jumlah 9. Biayanya O(n), tapi menjumlahkan ulang tiap jendela menjadi O(n × k).
+The best window is 5, 1, 3 with a sum of 9. The cost is O(n), while re-adding every window is O(n × k).
 
-## Jendela yang ukurannya berubah
+## A window whose size changes
 
-Jendela nggak harus berukuran tetap. Contoh klasik: substring terpanjang tanpa karakter berulang. Ujung kanan terus maju, dan ujung kiri maju hanya saat ada karakter ganda.
+A window doesn't have to be a fixed size. The classic example: the longest substring with no repeated characters. The right end keeps moving forward, and the left end moves forward only when there is a duplicate character.
 
 ```js
 function longestUnique(text) {
@@ -91,15 +91,15 @@ console.log(longestUnique('abcabcbb'), longestUnique('bbbb'));
 3 1
 ```
 
-Meski ada `while` di dalam `for`, tiap karakter masuk dan keluar jendela paling banyak sekali, jadi totalnya tetap O(n).
+Although there is a `while` inside a `for`, each character enters and leaves the window at most once, so the total is still O(n).
 
-## Kapan pola ini cocok
+## When these patterns fit
 
-Dua pola ini cocok kalau jawabannya bisa dibangun dari potongan yang berdekatan atau dari dua ujung data yang terurut. Pertanyaan yang membantu: apakah hasil di satu posisi bisa dipakai ulang untuk posisi berikutnya? Kalau ya, geser jendela. Kalau data belum terurut dan urutannya nggak penting, `Map` dari bab berikutnya biasanya lebih tepat. Kalau urutan elemen asli harus dijaga, jangan mengurutkan dulu, karena itu menghilangkan informasi posisi. Saat mereview kode agent, tanyakan juga apa yang terjadi kalau jendelanya lebih panjang dari datanya atau datanya kosong, karena dua kasus batas itu sering terlewat.
+These two patterns fit when the answer can be built from adjacent pieces or from the two ends of sorted data. A helpful question: can the result at one position be reused for the next position? If yes, slide a window. If the data isn't sorted and the order doesn't matter, the `Map` from the next chapter is usually a better fit. If the order of the original elements must be kept, don't sort first, because that loses position information. When reviewing agent code, also ask what happens if the window is longer than the data or the data is empty, because those two edge cases are often missed.
 
-## Ringkasan
+## Summary
 
-- Two pointers menggerakkan dua penunjuk sesuai kondisi, dan cocok untuk data terurut.
-- Sliding window memperbarui hasil dengan menambah elemen masuk dan mengurangi elemen keluar.
-- Jendela boleh berubah ukuran, selama tiap elemen masuk dan keluar paling banyak sekali.
-- Kalau melihat loop bersarang pada data berurutan, coba pola ini dulu.
+- Two pointers move two pointers according to a condition, and suit sorted data.
+- A sliding window updates the result by adding the element that comes in and subtracting the one that goes out.
+- A window may change size, as long as each element enters and leaves at most once.
+- If you see a nested loop over sequential data, try these patterns first.

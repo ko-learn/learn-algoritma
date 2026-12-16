@@ -1,19 +1,19 @@
 ---
-title: Binary Search
-description: Mencari di data terurut dengan membuang separuh kandidat di tiap langkah, membandingkan jumlah langkahnya dengan pencarian linear, dan memakai lower bound untuk mencari batas.
+title: "Binary Search"
+description: "Search sorted data by throwing away half of the candidates at each step, compare the step count with linear search, and use lower bound to find a boundary."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Mencari satu nama di buku telepon nggak dilakukan dari halaman pertama. Kamu membuka di tengah, lihat apakah targetnya di sebelum atau sesudah, lalu membuang separuhnya. Itulah binary search.
+Nobody looks for a name in a phone book from the first page. You open it in the middle, see whether the target comes before or after, and throw away half. That is binary search.
 
-![Ilustrasi untuk bab Binary Search](../../../assets/chapter-art/searching-binary-search.svg)
+![Illustration for the chapter Binary Search](../../../assets/chapter-art/searching-binary-search.svg)
 
-## Syarat: data harus terurut
+## The requirement: sorted data
 
-Binary search hanya bekerja kalau datanya sudah terurut. Setiap langkah membandingkan target dengan elemen tengah, lalu membuang separuh yang pasti nggak memuat target. Karena data dibelah terus, biayanya O(log n).
+Binary search only works when the data is already sorted. Each step compares the target with the middle element, then throws away the half that can't contain the target. Because the data keeps being cut in two, the cost is O(log n).
 
 ```js
 function binarySearch(sorted, target) {
@@ -40,15 +40,15 @@ console.log(binarySearch(data, 1501));
 { index: -1, steps: 10 }
 ```
 
-Seribu data cukup dicari dengan sembilan atau sepuluh langkah. Pencarian linear untuk target yang sama butuh 751 langkah. Selisih ini makin lebar: untuk sejuta data, binary search masih sekitar dua puluh langkah.
+A thousand items take nine or ten steps to search. A linear search for the same target takes 751 steps. The gap keeps widening: for a million items, binary search still takes about twenty steps.
 
-## Pembagian yang rawan salah
+## The split that is easy to get wrong
 
-Binary search terkenal mudah salah di batas. Tiga kesalahan yang sering muncul: memakai operator lebih kecil padahal seharusnya lebih kecil sama dengan di kondisi loop, lupa menambah atau mengurangi satu saat memperbarui `lo` dan `hi`, dan menghitung `mid` dengan cara yang meluap di bahasa yang punya batas integer. Di JavaScript bagian terakhir aman, tapi dua yang pertama tetap berlaku.
+Binary search is famous for going wrong at the edges. Three mistakes show up often: using less than where less than or equal belongs in the loop condition, forgetting to add or subtract one when updating `lo` and `hi`, and computing `mid` in a way that overflows in languages with integer limits. In JavaScript the last one is safe, but the first two still apply.
 
-## Lower bound: mencari batas
+## Lower bound: finding a boundary
 
-Sering kamu bukan mencari nilai tepat, melainkan posisi pertama yang nilainya paling kecil tapi masih lebih besar atau sama dengan target. Itu disebut lower bound, dan berguna untuk menyisipkan data ke daftar terurut atau menghitung berapa elemen yang lebih kecil dari target.
+Often you aren't looking for an exact value but for the first position whose value is the smallest one that is still greater than or equal to the target. That is called the lower bound, and it is useful for inserting into a sorted list or counting how many elements are smaller than the target.
 
 ```js
 function lowerBound(sorted, target) {
@@ -70,25 +70,25 @@ console.log(lowerBound(prices, 3), lowerBound(prices, 4), lowerBound(prices, 9))
 1 3 5
 ```
 
-Hasil pertama menunjuk kemunculan pertama angka 3. Hasil kedua menunjuk posisi tempat angka 4 seharusnya disisipkan. Hasil ketiga sama dengan panjang array, tandanya target lebih besar dari semua elemen.
+The first result points at the first appearance of the number 3. The second points at the position where 4 should be inserted. The third equals the length of the array, which means the target is bigger than every element.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent menulis binary search sendiri, uji tiga kasus batas: array kosong, target lebih kecil dari semua elemen, dan target lebih besar dari semua elemen. Itu tempat kesalahan satu-per-satu paling sering bersembunyi.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent writes its own binary search, test three edge cases: an empty array, a target smaller than every element, and a target bigger than every element. That is where off-by-one mistakes hide most often.
 </Aside>
 
-## Binary search pada jawaban
+## Binary search on the answer
 
-Binary search nggak harus dipakai pada array. Kapan pun kamu punya pertanyaan ya atau nggak yang jawabannya berubah satu kali ketika nilai dinaikkan, kamu bisa mencari titik perubahannya. Contohnya mencari rilis pertama yang rusak dari seribu rilis, kalau kamu punya tes yang bisa menjawab apakah sebuah rilis rusak. Itu persis cara kerja `git bisect`, yang dibahas di Learn Debugging.
+Binary search doesn't have to be used on an array. Whenever you have a yes or no question whose answer flips exactly once as a value goes up, you can search for the point where it flips. An example is finding the first broken release out of a thousand, if you have a test that can say whether a release is broken. That is exactly how `git bisect` works, which is covered in Learn Debugging.
 
-Cara berpikirnya sama: tentukan rentang awal, uji titik tengah, buang separuh yang pasti salah. Kuncinya ialah memastikan pertanyaannya monoton, artinya begitu jawabannya berubah, ia nggak kembali lagi. Kalau jawabannya naik-turun, binary search akan menyesatkan tanpa memberi peringatan apa pun.
+The way of thinking is the same: set the starting range, test the middle point, throw away the half that is certainly wrong. The key is making sure the question is monotonic, meaning once the answer changes, it never changes back. If the answer goes up and down, binary search will mislead you without any warning.
 
-## Kapan jangan dipakai
+## When not to use it
 
-Kalau datanya belum terurut dan cuma dicari sekali, pencarian linear lebih murah daripada mengurutkan dulu. Kalau datanya kecil, selisihnya nggak terasa dan kode yang lebih sederhana menang.
+If the data isn't sorted and is only searched once, linear search is cheaper than sorting first. If the data is small, the difference isn't noticeable and simpler code wins.
 
-## Ringkasan
+## Summary
 
-- Binary search butuh data terurut dan membuang separuh kandidat di tiap langkah, jadi biayanya O(log n).
-- Seribu data cukup sekitar sepuluh langkah, sejuta data sekitar dua puluh.
-- Kesalahan umum ada di batas loop dan di penyesuaian `lo` dan `hi`.
-- Lower bound mencari posisi pertama yang nilainya sama atau lebih besar dari target.
+- Binary search needs sorted data and throws away half of the candidates at each step, so the cost is O(log n).
+- A thousand items take about ten steps, and a million take about twenty.
+- Common mistakes are in the loop boundary and in adjusting `lo` and `hi`.
+- Lower bound finds the first position whose value is equal to or greater than the target.

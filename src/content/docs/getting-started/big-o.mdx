@@ -1,21 +1,21 @@
 ---
-title: Big-O, Cara Mengukur Pertumbuhan
-description: Memahami Big-O sebagai ukuran seberapa cepat jumlah langkah tumbuh saat data membesar, lewat hitungan langkah nyata untuk O(1), O(n), O(n²), dan O(log n).
+title: "Big-O: Measuring Growth"
+description: "Understand Big-O as a measure of how fast the number of steps grows as the data gets bigger, through real step counts for O(1), O(n), O(n²), and O(log n)."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Dua kode bisa sama-sama benar, tapi yang satu selesai sekejap dan yang lain membuat server kehabisan napas saat datanya membesar. Big-O ialah bahasa untuk membedakan keduanya.
+Two pieces of code can both be correct, yet one finishes in a blink and the other leaves a server out of breath once the data grows. Big-O is the language for telling them apart.
 
-![Ilustrasi untuk bab Big-O, Cara Mengukur Pertumbuhan](../../../assets/chapter-art/getting-started-big-o.svg)
+![Illustration for the chapter Big-O: Measuring Growth](../../../assets/chapter-art/getting-started-big-o.svg)
 
-## Mengukur pertumbuhan, bukan detik
+## Measure growth, not seconds
 
-Big-O menjawab satu pertanyaan: kalau datanya jadi sepuluh kali lebih banyak, jumlah langkahnya naik berapa kali? Detik bergantung pada mesin dan beban saat itu, tapi jumlah langkah bisa dihitung dan dibandingkan di mana saja.
+Big-O answers one question: if there is ten times more data, how many times more steps does it take? Seconds depend on the machine and its load at the time, but the number of steps can be counted and compared anywhere.
 
-Contoh ini menghitung langkah dari satu loop tunggal dan satu loop bersarang.
+This example counts the steps of a single loop and a nested loop.
 
 ```js
 function linear(n) {
@@ -43,11 +43,11 @@ for (const n of [10, 100, 1000]) {
 1000 1000 1000000
 ```
 
-Loop tunggal tumbuh lurus: data sepuluh kali lipat, langkah sepuluh kali lipat. Ini disebut O(n). Loop bersarang tumbuh kuadrat: data sepuluh kali lipat, langkah seratus kali lipat. Ini O(n²). Di seribu data keduanya masih terasa ringan, tapi di sejuta data loop bersarang berarti satu triliun langkah.
+A single loop grows in a straight line: ten times the data, ten times the steps. This is called O(n). A nested loop grows quadratically: ten times the data, a hundred times the steps. This is O(n²). At a thousand items both still feel light, but at a million items the nested loop means a trillion steps.
 
-## Konstanta dibuang
+## Constants are dropped
 
-Kode dengan dua loop berurutan menjalankan 2n langkah, tapi Big-O tetap menulisnya O(n). Yang dilihat cuma bentuk pertumbuhannya, bukan angka di depannya. Suku yang lebih kecil juga dibuang: n² + n tetap O(n²), karena saat n besar, n² mendominasi.
+Code with two loops one after the other runs 2n steps, but Big-O still writes it as O(n). Only the shape of the growth matters, not the number in front. Smaller terms are dropped too: n² + n is still O(n²), because when n is large, n² dominates.
 
 ```js
 function twoLoops(n) {
@@ -64,9 +64,9 @@ console.log(twoLoops(10), twoLoops(1000));
 20 2000
 ```
 
-## Logaritma: membelah dua
+## Logarithms: cutting in half
 
-Ada kelas yang tumbuh sangat pelan, yaitu O(log n). Kelas ini muncul kalau tiap langkah membuang separuh data. Seribu data selesai dalam sekitar sepuluh langkah, dan sejuta data dalam sekitar dua puluh.
+There is a class that grows very slowly, O(log n). It shows up when each step throws away half of the data. A thousand items take about ten steps, and a million items take about twenty.
 
 ```js
 function halvings(n) {
@@ -85,17 +85,17 @@ console.log(halvings(8), halvings(1024), halvings(1_000_000));
 3 10 19
 ```
 
-<Aside type="caution" title="Big-O bukan vonis">
-Big-O hanya bicara soal data besar. Di data kecil, kode O(n²) yang sederhana kadang lebih cepat daripada kode O(n log n) yang rumit. Ukur dulu, seperti di bab berikutnya.
+<Aside type="caution" title="Big-O is not a verdict">
+Big-O only speaks about big data. With small data, simple O(n²) code is sometimes faster than complicated O(n log n) code. Measure first, as in the next chapter.
 </Aside>
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Saat agent menulis fungsi yang memproses daftar, tanyakan berapa besar daftar itu di production. Lalu cari loop di dalam loop, dan panggilan seperti `includes` atau `indexOf` di dalam loop. Itu O(n²) yang tersembunyi.
+<Aside type="tip" title="If an AI agent does the work">
+When an agent writes a function that processes a list, ask how big that list gets in production. Then look for a loop inside a loop, and for calls like `includes` or `indexOf` inside a loop. Those are hidden O(n²).
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Big-O mengukur seberapa cepat jumlah langkah tumbuh saat data membesar, bukan lamanya dalam detik.
-- Loop tunggal ialah O(n), loop bersarang O(n²), dan membelah dua berulang kali O(log n).
-- Konstanta dan suku yang lebih kecil dibuang, karena yang menentukan ialah bentuk pertumbuhan.
-- Di data kecil, kode yang kompleks secara teori belum tentu lebih lambat. Ukur sebelum memutuskan.
+- Big-O measures how fast the number of steps grows as the data gets bigger, not how long it takes in seconds.
+- A single loop is O(n), a nested loop is O(n²), and repeated halving is O(log n).
+- Constants and smaller terms are dropped, because the shape of the growth is what decides.
+- On small data, code that is more complex in theory isn't necessarily slower. Measure before you decide.

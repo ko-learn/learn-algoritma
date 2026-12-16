@@ -1,17 +1,17 @@
 ---
-title: Mengukur Biaya Nyata
-description: Membandingkan dua implementasi dengan menghitung operasi dan mengukur waktu, lalu mengulang pengukuran supaya hasilnya nggak menipu.
+title: "Measuring the Real Cost"
+description: "Compare two implementations by counting operations and measuring time, then repeat the measurement so the result doesn't mislead."
 sidebar:
   order: 2
 ---
 
-Big-O memberi arah, tapi keputusan yang baik butuh angka. Di bab ini kamu menghitung operasi dan mengukur waktu dengan cara yang nggak mudah tertipu.
+Big-O gives direction, but a good decision needs numbers. In this chapter you count operations and measure time in a way that is hard to fool.
 
-![Ilustrasi untuk bab Mengukur Biaya Nyata](../../../assets/chapter-art/getting-started-measuring-cost.svg)
+![Illustration for the chapter Measuring the Real Cost](../../../assets/chapter-art/getting-started-measuring-cost.svg)
 
-## Menghitung operasi
+## Counting operations
 
-Cara paling stabil membandingkan dua kode ialah menghitung berapa kali pekerjaan intinya dilakukan. Angkanya sama di mesin mana pun. Contoh ini mencari duplikat di daftar dengan dua cara: membandingkan semua pasangan, dan mencatat nilai yang sudah terlihat di sebuah `Set`.
+The most stable way to compare two pieces of code is to count how many times the core work is done. The number is the same on any machine. This example looks for duplicates in a list in two ways: comparing every pair, and recording values already seen in a `Set`.
 
 ```js
 function slow(arr) {
@@ -44,11 +44,11 @@ console.log(slow(data), fast(data));
 { dup: false, ops: 4950 } { dup: false, ops: 100 }
 ```
 
-Cara pertama melakukan 4950 perbandingan untuk 100 data, tapi cara kedua cuma 100 langkah. Selisihnya melebar cepat saat data bertambah.
+The first way makes 4950 comparisons for 100 items, but the second takes just 100 steps. The gap widens fast as the data grows.
 
-## Mengukur waktu
+## Measuring time
 
-Kadang kamu perlu waktu sungguhan, misalnya untuk membandingkan dua fungsi bawaan. Pakai `performance.now()`, yang lebih teliti daripada `Date.now()`.
+Sometimes you need real time, for example to compare two built-in functions. Use `performance.now()`, which is more precise than `Date.now()`.
 
 ```js
 function slow(arr) {
@@ -76,18 +76,18 @@ function time(fn) {
 }
 
 const big = Array.from({ length: 5000 }, (_, i) => i);
-console.log('Set lebih cepat:', time(() => fast(big)) < time(() => slow(big)));
+console.log('Set is faster:', time(() => fast(big)) < time(() => slow(big)));
 ```
 
 ```text
-Set lebih cepat: true
+Set is faster: true
 ```
 
-Contoh ini hanya mencetak perbandingannya, bukan milidetiknya, karena angka milidetik berubah di tiap mesin dan tiap kali jalan.
+This example only prints the comparison, not the milliseconds, because millisecond numbers change on every machine and every run.
 
-## Satu pengukuran belum cukup
+## One measurement is not enough
 
-Pengukuran pertama sering lebih lambat karena mesin JavaScript masih memanaskan kodenya. Jalankan beberapa kali dan ambil median, bukan rata-rata, supaya satu lonjakan acak nggak merusak hasil.
+The first measurement is often slower because the JavaScript engine is still warming up the code. Run it several times and take the median, not the average, so one random spike doesn't wreck the result.
 
 ```js
 function median(values) {
@@ -104,15 +104,15 @@ console.log(median([12, 11, 400, 13, 12]));
 12
 ```
 
-Perhatikan contoh kedua: satu lonjakan 400 nggak mengubah hasilnya. Rata-ratanya akan menjadi 89, angka yang nggak mewakili satu pun pengukuran.
+Look at the second example: one spike of 400 doesn't change the result. The average would be 89, a number that represents none of the measurements.
 
-## Apa yang layak diukur
+## What is worth measuring
 
-Jangan mengukur semuanya. Mulai dari bagian kode yang paling sering jalan atau paling lama menahan pengguna, lalu ukur di situ. Profiler bawaan Node.js membantu menemukannya: jalankan program dengan `node --cpu-prof`, lalu buka berkas hasilnya di panel Performance milik Chrome DevTools. Fungsi yang memakan waktu paling banyak biasanya cuma satu atau dua, dan memperbaikinya jauh lebih berharga daripada mempercepat ratusan baris lain. Ingat juga bahwa data uji harus mirip data asli. Fungsi yang cepat untuk seratus baris yang sudah terurut bisa lambat untuk sejuta baris acak, dan tes kecil di laptop nggak akan memperlihatkannya.
+Don't measure everything. Start with the part of the code that runs most often or holds users up the longest, and measure there. The Node.js built-in profiler helps find it: run the program with `node --cpu-prof`, then open the result file in the Performance panel of Chrome DevTools. The functions that take the most time are usually just one or two, and fixing them is worth far more than speeding up hundreds of other lines. Remember too that test data should look like real data. A function that is fast for a hundred sorted rows can be slow for a million random ones, and a small test on a laptop won't show it.
 
-## Ringkasan
+## Summary
 
-- Menghitung operasi memberi angka yang sama di semua mesin, jadi cocok untuk membandingkan algoritma.
-- Waktu nyata diukur dengan `performance.now()`, dan hanya berguna kalau dibandingkan di mesin yang sama.
-- Ulangi pengukuran dan pakai median supaya lonjakan acak nggak menipu.
-- Ukur dulu sebelum mengoptimalkan, dan hentikan kalau hasilnya sudah cukup cepat.
+- Counting operations gives the same number on every machine, so it suits comparing algorithms.
+- Real time is measured with `performance.now()`, and only helps when compared on the same machine.
+- Repeat the measurement and use the median so random spikes don't mislead.
+- Measure before optimizing, and stop once the result is fast enough.

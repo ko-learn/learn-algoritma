@@ -1,19 +1,19 @@
 ---
-title: Pola Hash Map
-description: Tiga pola hash map yang sering muncul, yaitu menghitung frekuensi, mencari pasangan dengan satu lintasan, dan mengelompokkan data lewat kunci yang dihitung.
+title: "Hash Map Patterns"
+description: "Three hash map patterns that come up often: counting frequencies, finding pairs in one pass, and grouping data by a computed key."
 sidebar:
   order: 2
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Banyak soal yang terlihat butuh loop bersarang selesai lebih cepat kalau kamu menyimpan apa yang sudah dilihat di sebuah `Map`. Tiga pola di bab ini muncul terus dalam praktik.
+Many problems that look like they need a nested loop finish faster if you store what you have already seen in a `Map`. The three patterns in this chapter keep showing up in practice.
 
-![Ilustrasi untuk bab Pola Hash Map](../../../assets/chapter-art/patterns-hash-map-patterns.svg)
+![Illustration for the chapter Hash Map Patterns](../../../assets/chapter-art/patterns-hash-map-patterns.svg)
 
-## Menghitung frekuensi
+## Counting frequencies
 
-Pola paling dasar: berapa kali tiap nilai muncul. Kuncinya nilai, isinya jumlah. Operator `??` memberi angka awal nol untuk kunci yang belum ada.
+The most basic pattern: how many times each value appears. The key is the value, and the content is the count. The `??` operator gives a starting number of zero for a key that doesn't exist yet.
 
 ```js
 function countWords(words) {
@@ -31,11 +31,11 @@ console.log(countWords(['a', 'b', 'a', 'c', 'a']));
 Map(3) { 'a' => 3, 'b' => 1, 'c' => 1 }
 ```
 
-Satu lintasan, biaya O(n). Tanpa `Map`, kamu harus menghitung tiap kata dengan loop sendiri, dan hasilnya O(n²).
+One pass, O(n) cost. Without a `Map`, you would have to count each word with a loop of your own, and the result would be O(n²).
 
-## Mencari pasangan dalam satu lintasan
+## Finding a pair in one pass
 
-Soal klasik: dua angka di daftar yang jumlahnya sama dengan target. Alih-alih mencoba semua pasangan, simpan tiap angka yang sudah dilewati beserta indeksnya. Untuk angka baru, tanyakan apakah pasangan yang dibutuhkan, yaitu `target - angka`, sudah pernah terlihat.
+A classic problem: two numbers in a list whose sum equals a target. Instead of trying every pair, store every number you have passed along with its index. For a new number, ask whether the partner it needs, which is `target - number`, has been seen already.
 
 ```js
 function twoSum(nums, target) {
@@ -55,11 +55,11 @@ console.log(twoSum([2, 7, 11, 15], 9), twoSum([3, 2, 4], 6));
 [ 0, 1 ] [ 1, 2 ]
 ```
 
-Kamu menukar memori dengan waktu: `Map` memakai tempat tambahan sebesar O(n), tapi waktunya turun dari O(n²) ke O(n).
+You trade memory for time: the `Map` uses extra space of O(n), but the time drops from O(n²) to O(n).
 
-## Mengelompokkan lewat kunci yang dihitung
+## Grouping by a computed key
 
-Pola ketiga: kunci nggak diambil langsung dari data, melainkan dihitung. Untuk mengelompokkan anagram, kunci tiap kata ialah huruf-hurufnya yang sudah diurutkan. Kata yang beranagram menghasilkan kunci yang sama.
+The third pattern: the key isn't taken directly from the data, it is computed. To group anagrams, the key of each word is its letters sorted. Words that are anagrams of each other produce the same key.
 
 ```js
 function groupAnagrams(words) {
@@ -80,17 +80,17 @@ console.log(result.map((group) => group.join('+')).join(' | '));
 listen+silent+enlist | google+gogole | cat
 ```
 
-<Aside type="caution" title="Perhatikan kunci objek">
-Kalau kuncinya objek atau array, `Map` membandingkannya lewat referensi, bukan isi. Ubah dulu jadi string, seperti `join('')` di atas atau `JSON.stringify`, supaya dua kunci yang isinya sama dianggap sama.
+<Aside type="caution" title="Mind object keys">
+If the key is an object or an array, `Map` compares it by reference, not by content. Turn it into a string first, like the `join('')` above or `JSON.stringify`, so two keys with the same content count as the same.
 </Aside>
 
-## Harga yang dibayar
+## The price you pay
 
-Tabel hash nggak gratis. Setiap `Map` memakai memori tambahan, dan untuk data kecil, pencarian linear di array sering sama cepatnya atau malah lebih cepat karena nggak perlu menghitung hash. Selain itu, waktu O(1) di sini ialah rata-rata. Pada kasus buruk, banyak kunci bertabrakan dan operasinya melambat, walau mesin JavaScript modern jarang sampai ke sana. Jadi pakai pola ini kalau datanya cukup besar atau pencariannya berulang, dan jangan memaksakannya untuk daftar sepuluh elemen. Satu hal lagi: urutan iterasi `Map` mengikuti urutan penyisipan, jadi kamu bisa mengandalkannya saat hasilnya perlu berurutan.
+Hash tables aren't free. Every `Map` uses extra memory, and for small data, a linear search in an array is often just as fast or even faster because it doesn't need to compute a hash. Also, the O(1) time here is an average. In a bad case, many keys collide and operations slow down, although modern JavaScript engines rarely get there. So use this pattern when the data is big enough or the lookups repeat, and don't force it on a list of ten elements. One more thing: the iteration order of a `Map` follows insertion order, so you can rely on it when the result needs to be in order.
 
-## Ringkasan
+## Summary
 
-- Menghitung frekuensi: `counts.set(x, (counts.get(x) ?? 0) + 1)`.
-- Mencari pasangan: simpan yang sudah dilihat, lalu tanyakan apakah pendampingnya sudah ada.
-- Mengelompokkan: hitung kunci dari data, lalu kumpulkan data dengan kunci yang sama.
-- Pola ini menukar memori O(n) dengan waktu yang turun dari O(n²) ke O(n).
+- Counting frequencies: `counts.set(x, (counts.get(x) ?? 0) + 1)`.
+- Finding a pair: store what has been seen, then ask whether its partner is already there.
+- Grouping: compute a key from the data, then collect data with the same key.
+- These patterns trade O(n) memory for time that drops from O(n²) to O(n).

@@ -1,19 +1,19 @@
 ---
-title: Array, Set, dan Map
-description: Memilih antara array, Set, dan Map berdasarkan biaya mencari, menyisipkan, dan menghapus, dengan hitungan langkah untuk tiap pilihan.
+title: "Arrays, Sets, and Maps"
+description: "Choose between an array, a Set, and a Map based on the cost of searching, inserting, and deleting, with step counts for each choice."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Memilih struktur data berarti memilih operasi mana yang murah. Tiga struktur bawaan JavaScript, yaitu array, `Set`, dan `Map`, cukup untuk sebagian besar pekerjaan.
+Choosing a data structure means choosing which operations are cheap. The three built-in JavaScript structures, array, `Set`, and `Map`, cover most of the work.
 
-![Ilustrasi untuk bab Array, Set, dan Map](../../../assets/chapter-art/structures-arrays-sets-maps.svg)
+![Illustration for the chapter Arrays, Sets, and Maps](../../../assets/chapter-art/structures-arrays-sets-maps.svg)
 
-## Array: cepat diakses, lambat dicari
+## Array: fast to access, slow to search
 
-Array menyimpan data berurutan. Mengambil elemen lewat indeks itu O(1), tapi mencari nilai lewat `includes` atau `indexOf` harus menengok satu per satu, jadi O(n). Menyisipkan di depan dengan `unshift` juga O(n), karena semua elemen digeser.
+An array keeps data in order. Getting an element by index is O(1), but searching for a value with `includes` or `indexOf` has to look at the elements one by one, so it is O(n). Inserting at the front with `unshift` is O(n) too, because every element is shifted.
 
 ```js
 const users = ['ani', 'budi', 'cici', 'dedi'];
@@ -28,9 +28,9 @@ cici
 false
 ```
 
-## Set: cepat menjawab "sudah ada?"
+## Set: fast at answering "is it already there?"
 
-`Set` menyimpan nilai unik dan menjawab `has` dalam O(1) rata-rata. Kalau kamu sering bertanya apakah sebuah nilai sudah ada, `Set` hampir selalu lebih tepat daripada array.
+A `Set` stores unique values and answers `has` in O(1) on average. If you often ask whether a value already exists, a `Set` is almost always a better fit than an array.
 
 ```js
 const seen = new Set();
@@ -44,11 +44,11 @@ console.log([...seen]);
 [ 'a', 'b', 'c' ]
 ```
 
-## Map: cepat mencari lewat kunci
+## Map: fast lookups by key
 
-`Map` menyimpan pasangan kunci dan nilai, dan mengambilnya lewat kunci dalam O(1) rata-rata. Berbeda dengan objek biasa, kunci `Map` boleh bertipe apa pun dan urutan penyisipannya terjaga.
+A `Map` stores key and value pairs, and gets them by key in O(1) on average. Unlike a plain object, the keys of a `Map` can be of any type, and insertion order is kept.
 
-Contoh berikut mengubah daftar pengguna menjadi `Map` supaya pencarian lewat id nggak perlu menyusuri array.
+The example below turns a list of users into a `Map` so that looking one up by id doesn't have to walk through an array.
 
 ```js
 const list = [
@@ -67,19 +67,19 @@ Budi
 false
 ```
 
-Mengubah array menjadi `Map` butuh satu kali O(n). Kalau kamu mencari berkali-kali, biaya itu cepat tertutup.
+Turning an array into a `Map` costs O(n) once. If you search many times, that cost is quickly paid back.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Cari pola `array.find(...)` atau `array.includes(...)` di dalam loop pada hasil kerja agent. Pola itu O(n²). Minta agent membangun `Map` atau `Set` sekali di luar loop, lalu cek apakah hasil tes yang sama tetap lolos.
+<Aside type="tip" title="If an AI agent does the work">
+Look for the pattern `array.find(...)` or `array.includes(...)` inside a loop in the agent's work. That pattern is O(n²). Ask the agent to build a `Map` or a `Set` once outside the loop, then check that the same tests still pass.
 </Aside>
 
-## Kapan objek biasa cukup
+## When a plain object is enough
 
-Objek biasa juga bisa berfungsi seperti `Map`, dan untuk kunci berupa string yang jumlahnya tetap, itu sering lebih tepat, terutama kalau datanya dikirim sebagai JSON. Pilih `Map` kalau kuncinya bisa apa saja, kalau kamu sering menambah dan menghapus, atau kalau kamu butuh jumlah elemen lewat `size`. Pilih `Set` alih-alih array saat urutan nggak penting dan nilainya harus unik. Dan kalau datanya cuma beberapa elemen, array biasa tetap pilihan terbaik karena paling sederhana.
+A plain object can work like a `Map` too, and for string keys in a fixed number, it is often a better fit, especially if the data is sent as JSON. Choose a `Map` when the keys can be anything, when you add and delete often, or when you need the element count through `size`. Choose a `Set` instead of an array when order doesn't matter and the values must be unique. And if the data is only a few elements, a plain array is still the best choice because it is the simplest.
 
-## Ringkasan
+## Summary
 
-- Array cepat diakses lewat indeks, tapi mencari nilai di dalamnya O(n).
-- `Set` cocok untuk menjawab "sudah ada atau belum" dalam O(1) rata-rata.
-- `Map` cocok untuk mencari data lewat kunci, dan kuncinya boleh bertipe apa pun.
-- Membangun `Map` atau `Set` sekali di luar loop sering mengubah O(n²) menjadi O(n).
+- An array is fast to access by index, but searching for a value in it is O(n).
+- A `Set` suits answering "is it there or not" in O(1) on average.
+- A `Map` suits looking up data by key, and the key can be of any type.
+- Building a `Map` or `Set` once outside the loop often turns O(n²) into O(n).

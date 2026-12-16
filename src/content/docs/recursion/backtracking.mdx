@@ -1,25 +1,25 @@
 ---
-title: Backtracking
-description: Menjelajahi kemungkinan dengan mencoba, memeriksa, dan mundur saat jalan buntu, dengan contoh subset dan kombinasi yang memenuhi syarat serta cara memangkas pencarian.
+title: "Backtracking"
+description: "Explore possibilities by trying, checking, and stepping back at a dead end, with examples of subsets and combinations that meet a condition, and how to prune the search."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Beberapa masalah nggak punya rumus langsung: cari kombinasi yang memenuhi syarat, susun jadwal tanpa bentrok, isi teka-teki. Backtracking menyelesaikannya dengan mencoba satu pilihan, melanjutkan, dan kalau buntu, mundur dan mencoba pilihan lain.
+Some problems have no direct formula: find a combination that meets a condition, build a schedule with no clashes, fill in a puzzle. Backtracking solves them by trying one choice, continuing, and if it hits a dead end, stepping back and trying another choice.
 
-![Ilustrasi untuk bab Backtracking](../../../assets/chapter-art/recursion-backtracking.svg)
+![Illustration for the chapter Backtracking](../../../assets/chapter-art/recursion-backtracking.svg)
 
-## Pola dasarnya
+## The basic pattern
 
-Pada setiap langkah ada tiga hal: pilih satu kandidat, telusuri lebih dalam dengan pilihan itu, lalu batalkan pilihan untuk mencoba kandidat berikutnya. Rekursi cocok untuk ini karena "mundur" terjadi otomatis saat fungsi kembali.
+At each step there are three things: choose one candidate, go deeper with that choice, then undo the choice to try the next candidate. Recursion suits this because "stepping back" happens automatically when the function returns.
 
-![Langkah backtracking](../../../assets/diagrams/backtrack-flow.svg)
+![The steps of backtracking](../../../assets/diagrams/backtrack-flow.svg)
 
-## Contoh: semua subset
+## Example: all subsets
 
-Daftar semua kemungkinan subset dari tiga angka. Untuk tiap angka ada dua pilihan: ikut atau nggak.
+List every possible subset of three numbers. For each number there are two choices: include it or not.
 
 ```js
 function subsets(items) {
@@ -53,11 +53,11 @@ console.log(subsets([1, 2, 3]));
 ]
 ```
 
-Hasilnya delapan subset, yaitu 2 pangkat 3. Perhatikan `current.pop()`: itulah langkah "mundur" yang membatalkan pilihan sebelum mencoba cabang lain. Lupa langkah ini ialah bug backtracking yang paling umum, karena pilihan lama bocor ke cabang berikutnya.
+The result is eight subsets, which is 2 to the power of 3. Notice `current.pop()`: that is the "step back" that undoes the choice before trying another branch. Forgetting this step is the most common backtracking bug, because the old choice leaks into the next branch.
 
-## Menambah syarat dan pemangkasan
+## Adding conditions and pruning
 
-Backtracking jadi berguna saat kita memangkas cabang yang pasti gagal. Contoh: cari kombinasi angka yang jumlahnya tepat 7. Kalau jumlah sementara sudah melebihi 7, nggak ada gunanya melanjutkan.
+Backtracking becomes useful when we prune branches that are certain to fail. For example: find combinations of numbers that add up to exactly 7. If the running sum already exceeds 7, there is no point continuing.
 
 ```js
 function combinationSum(candidates, target) {
@@ -89,23 +89,23 @@ console.log(combinationSum([2, 3, 6, 7], 7));
 [ [ 2, 2, 3 ], [ 7 ] ]
 ```
 
-Dua kombinasi ditemukan: 2+2+3 dan 7. Baris `if (value > remaining) continue` memangkas cabang yang melebihi target. Tanpa pangkasan, program tetap benar tapi menjelajahi jauh lebih banyak kemungkinan.
+Two combinations are found: 2+2+3 and 7. The line `if (value > remaining) continue` prunes branches that exceed the target. Without pruning, the program is still correct but explores far more possibilities.
 
-## Biaya dan batasnya
+## Cost and limits
 
-Backtracking pada dasarnya mencoba kemungkinan, jadi biayanya bisa eksponensial. Ia cocok untuk ukuran kecil sampai sedang. Pemangkasan yang baik menentukan apakah ia selesai dalam sedetik atau dalam sehari. Kalau masalahnya punya sub-masalah yang berulang, pertimbangkan pemrograman dinamis.
+Backtracking basically tries possibilities, so its cost can be exponential. It suits small to medium sizes. Good pruning decides whether it finishes in a second or in a day. If the problem has repeated subproblems, consider dynamic programming.
 
-## Langkah merancang
+## Steps for designing it
 
-Tentukan apa itu satu pilihan, kapan solusi dianggap lengkap, dan kapan cabang bisa dibuang lebih awal. Tulis ketiganya dulu sebagai kalimat sebelum menulis kode. Dengan itu fungsinya hampir menulis dirinya sendiri.
+Decide what one choice is, when a solution counts as complete, and when a branch can be dropped early. Write those three down as sentences before writing code. With them, the function almost writes itself.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Periksa dua hal di backtracking buatan agent: ada pembatalan pilihan (`pop` atau setara) setelah rekursi, dan hasil disalin saat disimpan (`[...current]`). Tanpa salinan, semua hasil menunjuk ke array yang sama dan berakhir kosong.
+<Aside type="tip" title="If an AI agent does the work">
+Check two things in agent-written backtracking: the choice is undone (`pop` or equivalent) after the recursion, and the result is copied when saved (`[...current]`). Without a copy, every result points to the same array and ends up empty.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Backtracking mencoba pilihan, menelusuri lebih dalam, lalu membatalkan dan mencoba pilihan lain.
-- Pembatalan pilihan setelah rekursi wajib ada, kalau nggak hasilnya bocor ke cabang lain.
-- Pemangkasan cabang yang pasti gagal membuatnya praktis.
-- Biayanya bisa eksponensial, jadi cocok untuk ukuran kecil sampai sedang.
+- Backtracking tries a choice, goes deeper, then undoes it and tries another.
+- Undoing the choice after the recursion is a must, otherwise results leak into other branches.
+- Pruning branches that are certain to fail is what makes it practical.
+- The cost can be exponential, so it suits small to medium sizes.
