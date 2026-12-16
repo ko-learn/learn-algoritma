@@ -1,0 +1,46 @@
+<svg width="903pt" height="567pt"
+ viewBox="0.00 0.00 903.00 567.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 538.58)">
+<title>G</title>
+<text xml:space="preserve" text-anchor="middle" x="422.56" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Pembatalan membuat cabang berikutnya bersih</text>
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e2e2f8" stroke="#27279b" stroke-width="3" d="M141.97,-329.69C141.97,-329.69 12.27,-329.69 12.27,-329.69 6.27,-329.69 0.27,-323.69 0.27,-317.69 0.27,-317.69 0.27,-226.49 0.27,-226.49 0.27,-220.49 6.27,-214.49 12.27,-214.49 12.27,-214.49 141.97,-214.49 141.97,-214.49 147.97,-214.49 153.97,-220.49 153.97,-226.49 153.97,-226.49 153.97,-317.69 153.97,-317.69 153.97,-323.69 147.97,-329.69 141.97,-329.69"/>
+<text xml:space="preserve" text-anchor="middle" x="77.12" y="-281.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Pilih</text>
+<text xml:space="preserve" text-anchor="middle" x="77.12" y="-245.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">kandidat</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e2e2f8" stroke="#27279b" stroke-width="3" d="M386.72,-329.69C386.72,-329.69 219.53,-329.69 219.53,-329.69 213.53,-329.69 207.53,-323.69 207.53,-317.69 207.53,-317.69 207.53,-226.49 207.53,-226.49 207.53,-220.49 213.53,-214.49 219.53,-214.49 219.53,-214.49 386.72,-214.49 386.72,-214.49 392.72,-214.49 398.72,-220.49 398.72,-226.49 398.72,-226.49 398.72,-317.69 398.72,-317.69 398.72,-323.69 392.72,-329.69 386.72,-329.69"/>
+<text xml:space="preserve" text-anchor="middle" x="303.12" y="-281.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Telusuri</text>
+<text xml:space="preserve" text-anchor="middle" x="303.12" y="-245.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">lebih dalam</text>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#27279b" stroke-width="3" d="M155.21,-272.09C166.39,-272.09 178.09,-272.09 189.79,-272.09"/>
+<polygon fill="#27279b" stroke="#27279b" stroke-width="3" points="189.75,-276.29 201.75,-272.09 189.75,-267.89 189.75,-276.29"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e2e2f8" stroke="#27279b" stroke-width="3" d="M621.73,-329.69C621.73,-329.69 464.52,-329.69 464.52,-329.69 458.52,-329.69 452.52,-323.69 452.52,-317.69 452.52,-317.69 452.52,-226.49 452.52,-226.49 452.52,-220.49 458.52,-214.49 464.52,-214.49 464.52,-214.49 621.73,-214.49 621.73,-214.49 627.73,-214.49 633.73,-220.49 633.73,-226.49 633.73,-226.49 633.73,-317.69 633.73,-317.69 633.73,-323.69 627.73,-329.69 621.73,-329.69"/>
+<text xml:space="preserve" text-anchor="middle" x="543.12" y="-281.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Buntu atau</text>
+<text xml:space="preserve" text-anchor="middle" x="543.12" y="-245.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">selesai</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#27279b" stroke-width="3" d="M399.9,-272.09C411.4,-272.09 423.2,-272.09 434.85,-272.09"/>
+<polygon fill="#27279b" stroke="#27279b" stroke-width="3" points="434.63,-276.29 446.63,-272.09 434.63,-267.89 434.63,-276.29"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e2e2f8" stroke="#27279b" stroke-width="3" d="M832.64,-329.69C832.64,-329.69 699.61,-329.69 699.61,-329.69 693.61,-329.69 687.61,-323.69 687.61,-317.69 687.61,-317.69 687.61,-226.49 687.61,-226.49 687.61,-220.49 693.61,-214.49 699.61,-214.49 699.61,-214.49 832.64,-214.49 832.64,-214.49 838.64,-214.49 844.64,-220.49 844.64,-226.49 844.64,-226.49 844.64,-317.69 844.64,-317.69 844.64,-323.69 838.64,-329.69 832.64,-329.69"/>
+<text xml:space="preserve" text-anchor="middle" x="766.12" y="-281.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Batalkan</text>
+<text xml:space="preserve" text-anchor="middle" x="766.12" y="-245.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">pilihan</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#27279b" stroke-width="3" d="M634.97,-272.09C646.54,-272.09 658.41,-272.09 670.04,-272.09"/>
+<polygon fill="#27279b" stroke="#27279b" stroke-width="3" points="669.74,-276.29 681.74,-272.09 669.74,-267.89 669.74,-276.29"/>
+</g>
+</g>
+</svg>

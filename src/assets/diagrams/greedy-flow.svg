@@ -1,0 +1,47 @@
+<svg width="847pt" height="536pt"
+ viewBox="0.00 0.00 847.00 536.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 507.2)">
+<title>G</title>
+<text xml:space="preserve" text-anchor="middle" x="394.67" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Tidak pernah mundur</text>
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e2e2f8" stroke="#27279b" stroke-width="3" d="M138.53,-332C138.53,-332 12.15,-332 12.15,-332 6.15,-332 0.15,-326 0.15,-320 0.15,-320 0.15,-192.8 0.15,-192.8 0.15,-186.8 6.15,-180.8 12.15,-180.8 12.15,-180.8 138.53,-180.8 138.53,-180.8 144.53,-180.8 150.53,-186.8 150.53,-192.8 150.53,-192.8 150.53,-320 150.53,-320 150.53,-326 144.53,-332 138.53,-332"/>
+<text xml:space="preserve" text-anchor="middle" x="75.34" y="-283.4" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Urutkan</text>
+<text xml:space="preserve" text-anchor="middle" x="75.34" y="-247.4" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">menurut</text>
+<text xml:space="preserve" text-anchor="middle" x="75.34" y="-211.4" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">selesai</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e2e2f8" stroke="#27279b" stroke-width="3" d="M384.78,-314C384.78,-314 215.9,-314 215.9,-314 209.9,-314 203.9,-308 203.9,-302 203.9,-302 203.9,-210.8 203.9,-210.8 203.9,-204.8 209.9,-198.8 215.9,-198.8 215.9,-198.8 384.78,-198.8 384.78,-198.8 390.78,-198.8 396.78,-204.8 396.78,-210.8 396.78,-210.8 396.78,-302 396.78,-302 396.78,-308 390.78,-314 384.78,-314"/>
+<text xml:space="preserve" text-anchor="middle" x="300.34" y="-265.4" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Ambil yang</text>
+<text xml:space="preserve" text-anchor="middle" x="300.34" y="-229.4" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">muat</text>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#27279b" stroke-width="3" d="M151.84,-256.4C162.92,-256.4 174.53,-256.4 186.16,-256.4"/>
+<polygon fill="#27279b" stroke="#27279b" stroke-width="3" points="186.03,-260.6 198.03,-256.4 186.03,-252.2 186.03,-260.6"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e2e2f8" stroke="#27279b" stroke-width="3" d="M591.36,-332C591.36,-332 463.33,-332 463.33,-332 457.33,-332 451.33,-326 451.33,-320 451.33,-320 451.33,-192.8 451.33,-192.8 451.33,-186.8 457.33,-180.8 463.33,-180.8 463.33,-180.8 591.36,-180.8 591.36,-180.8 597.36,-180.8 603.36,-186.8 603.36,-192.8 603.36,-192.8 603.36,-320 603.36,-320 603.36,-326 597.36,-332 591.36,-332"/>
+<text xml:space="preserve" text-anchor="middle" x="527.34" y="-283.4" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Perbarui</text>
+<text xml:space="preserve" text-anchor="middle" x="527.34" y="-247.4" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">waktu</text>
+<text xml:space="preserve" text-anchor="middle" x="527.34" y="-211.4" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">selesai</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#27279b" stroke-width="3" d="M398.07,-256.4C409.89,-256.4 421.94,-256.4 433.7,-256.4"/>
+<polygon fill="#27279b" stroke="#27279b" stroke-width="3" points="433.53,-260.6 445.53,-256.4 433.53,-252.2 433.53,-260.6"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e2e2f8" stroke="#27279b" stroke-width="3" d="M777.37,-296C777.37,-296 669.32,-296 669.32,-296 663.32,-296 657.32,-290 657.32,-284 657.32,-284 657.32,-228.8 657.32,-228.8 657.32,-222.8 663.32,-216.8 669.32,-216.8 669.32,-216.8 777.37,-216.8 777.37,-216.8 783.37,-216.8 789.37,-222.8 789.37,-228.8 789.37,-228.8 789.37,-284 789.37,-284 789.37,-290 783.37,-296 777.37,-296"/>
+<text xml:space="preserve" text-anchor="middle" x="723.34" y="-247.4" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Ulangi</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#27279b" stroke-width="3" d="M604.74,-256.4C616.27,-256.4 628.21,-256.4 639.86,-256.4"/>
+<polygon fill="#27279b" stroke="#27279b" stroke-width="3" points="639.53,-260.6 651.53,-256.4 639.53,-252.2 639.53,-260.6"/>
+</g>
+</g>
+</svg>
