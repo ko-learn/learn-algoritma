@@ -1,0 +1,84 @@
+---
+title: Dasar Rekursi
+description: Memahami rekursi lewat kasus dasar dan langkah rekursif, melihat apa yang terjadi pada call stack, dan mengenali kapan rekursi aman dipakai.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Rekursi ialah fungsi yang memanggil dirinya sendiri untuk menyelesaikan versi yang lebih kecil dari masalah yang sama. Kuncinya ada dua: kapan berhenti, dan bagaimana mengecil.
+
+## Kasus dasar dan langkah rekursif
+
+Setiap fungsi rekursif butuh kasus dasar, yaitu situasi paling sederhana yang jawabannya langsung diketahui, dan langkah rekursif yang memperkecil masalah menuju kasus dasar tadi. Faktorial dari n ialah n dikali faktorial dari n-1, dan faktorial dari 1 ialah 1.
+
+```js
+function factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+
+console.log(factorial(5), factorial(10));
+```
+
+```text
+120 3628800
+```
+
+Waktu `factorial(5)` jalan, ia menunggu `factorial(4)`, yang menunggu `factorial(3)`, dan seterusnya sampai `factorial(1)` menjawab. Lalu jawaban-jawaban itu dikalikan satu per satu dalam perjalanan kembali.
+
+## Call stack punya batas
+
+Setiap panggilan yang belum selesai disimpan di call stack, dan ukuran tumpukan itu terbatas. Rekursi tanpa kasus dasar yang tercapai akan memenuhi tumpukan sampai JavaScript melempar `RangeError`.
+
+```js
+function down(n) {
+  return down(n + 1);
+}
+
+try {
+  down(0);
+} catch (error) {
+  console.log(error instanceof RangeError, error.message);
+}
+```
+
+```text
+true Maximum call stack size exceeded
+```
+
+Jadi rekursi pada data yang kedalamannya bisa mencapai puluhan ribu, misalnya daftar yang sangat panjang, berisiko meluap. Untuk kasus seperti itu pakai loop dengan stack buatan sendiri.
+
+## Rekursi cocok untuk data bersarang
+
+Rekursi paling alami dipakai untuk data yang bentuknya berulang: folder di dalam folder, komentar yang dibalas komentar, atau array di dalam array. Meratakan array bersarang menjadi contoh yang ringkas.
+
+```js
+function flatten(items) {
+  return items.flatMap((item) => (Array.isArray(item) ? flatten(item) : [item]));
+}
+
+console.log(flatten([1, [2, [3, [4]], 5]]));
+```
+
+```text
+[ 1, 2, 3, 4, 5 ]
+```
+
+Tiap elemen yang berupa array dikirim lagi ke `flatten`, dan elemen biasa dibungkus jadi array satu isi. Kasus dasarnya tersirat: array yang nggak mengandung array lain nggak memicu panggilan baru.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat agent menulis fungsi rekursif, periksa dua hal: apakah kasus dasarnya benar-benar tercapai untuk semua input, dan seberapa dalam data terburuk di production. Uji dengan input kosong dan input yang sangat dalam.
+</Aside>
+
+## Rekursi ekor dan alternatifnya
+
+Beberapa bahasa mengoptimalkan rekursi ekor, yaitu panggilan rekursif yang jadi hal terakhir yang dikerjakan fungsi, sehingga tumpukan nggak bertambah. Node.js nggak melakukannya, jadi jangan mengandalkannya. Kalau kedalaman bisa besar, tulis ulang dengan loop dan stack sendiri. Hasilnya sama, tapi batasnya ditentukan oleh memori biasa, bukan oleh ukuran call stack.
+
+## Ringkasan
+
+- Fungsi rekursif butuh kasus dasar dan langkah yang memperkecil masalah.
+- Setiap panggilan memakai call stack, dan tumpukan yang penuh melempar `RangeError`.
+- Rekursi cocok untuk data bersarang seperti folder, komentar, dan array di dalam array.
+- Untuk kedalaman yang sangat besar, ganti dengan loop dan stack buatan sendiri.

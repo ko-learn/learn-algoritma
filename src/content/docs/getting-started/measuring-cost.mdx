@@ -1,0 +1,116 @@
+---
+title: Mengukur Biaya Nyata
+description: Membandingkan dua implementasi dengan menghitung operasi dan mengukur waktu, lalu mengulang pengukuran supaya hasilnya nggak menipu.
+sidebar:
+  order: 2
+---
+
+Big-O memberi arah, tapi keputusan yang baik butuh angka. Di bab ini kamu menghitung operasi dan mengukur waktu dengan cara yang nggak mudah tertipu.
+
+## Menghitung operasi
+
+Cara paling stabil membandingkan dua kode ialah menghitung berapa kali pekerjaan intinya dilakukan. Angkanya sama di mesin mana pun. Contoh ini mencari duplikat di daftar dengan dua cara: membandingkan semua pasangan, dan mencatat nilai yang sudah terlihat di sebuah `Set`.
+
+```js
+function slow(arr) {
+  let ops = 0;
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      ops++;
+      if (arr[i] === arr[j]) return { dup: true, ops };
+    }
+  }
+  return { dup: false, ops };
+}
+
+function fast(arr) {
+  let ops = 0;
+  const seen = new Set();
+  for (const x of arr) {
+    ops++;
+    if (seen.has(x)) return { dup: true, ops };
+    seen.add(x);
+  }
+  return { dup: false, ops };
+}
+
+const data = Array.from({ length: 100 }, (_, i) => i);
+console.log(slow(data), fast(data));
+```
+
+```text
+{ dup: false, ops: 4950 } { dup: false, ops: 100 }
+```
+
+Cara pertama melakukan 4950 perbandingan untuk 100 data, tapi cara kedua cuma 100 langkah. Selisihnya melebar cepat saat data bertambah.
+
+## Mengukur waktu
+
+Kadang kamu perlu waktu sungguhan, misalnya untuk membandingkan dua fungsi bawaan. Pakai `performance.now()`, yang lebih teliti daripada `Date.now()`.
+
+```js
+function slow(arr) {
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[i] === arr[j]) return true;
+    }
+  }
+  return false;
+}
+
+function fast(arr) {
+  const seen = new Set();
+  for (const x of arr) {
+    if (seen.has(x)) return true;
+    seen.add(x);
+  }
+  return false;
+}
+
+function time(fn) {
+  const start = performance.now();
+  fn();
+  return performance.now() - start;
+}
+
+const big = Array.from({ length: 5000 }, (_, i) => i);
+console.log('Set lebih cepat:', time(() => fast(big)) < time(() => slow(big)));
+```
+
+```text
+Set lebih cepat: true
+```
+
+Contoh ini hanya mencetak perbandingannya, bukan milidetiknya, karena angka milidetik berubah di tiap mesin dan tiap kali jalan.
+
+## Satu pengukuran belum cukup
+
+Pengukuran pertama sering lebih lambat karena mesin JavaScript masih memanaskan kodenya. Jalankan beberapa kali dan ambil median, bukan rata-rata, supaya satu lonjakan acak nggak merusak hasil.
+
+```js
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+}
+
+console.log(median([5, 1, 9, 3, 7]));
+console.log(median([12, 11, 400, 13, 12]));
+```
+
+```text
+5
+12
+```
+
+Perhatikan contoh kedua: satu lonjakan 400 nggak mengubah hasilnya. Rata-ratanya akan menjadi 89, angka yang nggak mewakili satu pun pengukuran.
+
+## Apa yang layak diukur
+
+Jangan mengukur semuanya. Mulai dari bagian kode yang paling sering jalan atau paling lama menahan pengguna, lalu ukur di situ. Profiler bawaan Node.js membantu menemukannya: jalankan program dengan `node --cpu-prof`, lalu buka berkas hasilnya di panel Performance milik Chrome DevTools. Fungsi yang memakan waktu paling banyak biasanya cuma satu atau dua, dan memperbaikinya jauh lebih berharga daripada mempercepat ratusan baris lain. Ingat juga bahwa data uji harus mirip data asli. Fungsi yang cepat untuk seratus baris yang sudah terurut bisa lambat untuk sejuta baris acak, dan tes kecil di laptop nggak akan memperlihatkannya.
+
+## Ringkasan
+
+- Menghitung operasi memberi angka yang sama di semua mesin, jadi cocok untuk membandingkan algoritma.
+- Waktu nyata diukur dengan `performance.now()`, dan hanya berguna kalau dibandingkan di mesin yang sama.
+- Ulangi pengukuran dan pakai median supaya lonjakan acak nggak menipu.
+- Ukur dulu sebelum mengoptimalkan, dan hentikan kalau hasilnya sudah cukup cepat.

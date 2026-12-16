@@ -1,0 +1,115 @@
+---
+title: Pohon dan Graf dengan BFS dan DFS
+description: Menelusuri pohon dan graf dengan DFS rekursif dan BFS berbasis queue, termasuk mencari jalur terpendek dan menghindari loop tak berujung pada graf bersiklus.
+sidebar:
+  order: 2
+---
+
+Pohon dan graf ada di mana-mana: struktur folder, dependensi paket, peta jalan, dan hubungan antar-pengguna. Dua cara menelusurinya, DFS dan BFS, cukup untuk sebagian besar kebutuhan.
+
+## Pohon dan DFS
+
+Pohon ialah graf tanpa siklus yang tiap simpulnya punya anak. DFS (depth-first search) turun sedalam mungkin ke satu cabang sebelum pindah ke cabang lain, dan cocok ditulis dengan rekursi.
+
+```js
+const tree = {
+  value: 1,
+  children: [
+    { value: 2, children: [{ value: 4, children: [] }] },
+    { value: 3, children: [] },
+  ],
+};
+
+function sum(node) {
+  return node.value + node.children.reduce((total, child) => total + sum(child), 0);
+}
+
+function depth(node) {
+  return 1 + Math.max(0, ...node.children.map(depth));
+}
+
+console.log(sum(tree), depth(tree));
+```
+
+```text
+10 3
+```
+
+Setiap simpul dikunjungi sekali, jadi biayanya O(n) untuk n simpul.
+
+## Graf dan BFS
+
+Graf umumnya disimpan sebagai daftar tetangga. BFS (breadth-first search) menelusuri lapis demi lapis memakai queue: semua tetangga langsung dulu, lalu tetangga mereka. Karena itu BFS menemukan jalur dengan jumlah langkah paling sedikit.
+
+```js
+const graph = {
+  A: ['B', 'C'],
+  B: ['D'],
+  C: ['D', 'E'],
+  D: ['F'],
+  E: ['F'],
+  F: [],
+};
+
+function shortest(graph, start, goal) {
+  const queue = [[start]];
+  const visited = new Set([start]);
+  while (queue.length > 0) {
+    const path = queue.shift();
+    const node = path.at(-1);
+    if (node === goal) return path;
+    for (const next of graph[node]) {
+      if (!visited.has(next)) {
+        visited.add(next);
+        queue.push([...path, next]);
+      }
+    }
+  }
+  return null;
+}
+
+console.log(shortest(graph, 'A', 'F').join(' > '));
+```
+
+```text
+A > B > D > F
+```
+
+Ada tiga langkah dari A ke F, dan BFS menjamin nggak ada jalur yang lebih pendek. Himpunan `visited` mencegah satu simpul diproses berkali-kali.
+
+## Siklus butuh catatan kunjungan
+
+Pada graf yang bisa berputar, DFS tanpa catatan kunjungan akan berputar selamanya. Selalu simpan simpul yang sudah dikunjungi.
+
+```js
+const cyclic = { A: ['B'], B: ['C'], C: ['A', 'D'], D: [] };
+
+function reachable(graph, start, seen = new Set()) {
+  seen.add(start);
+  for (const next of graph[start]) {
+    if (!seen.has(next)) reachable(graph, next, seen);
+  }
+  return seen;
+}
+
+console.log([...reachable(cyclic, 'A')].join(','));
+```
+
+```text
+A,B,C,D
+```
+
+Siklus A, B, C kembali ke A, tapi `seen` menghentikan putaran itu. Biaya total pada graf ialah O(V + E): jumlah simpul ditambah jumlah sisi.
+
+## Memilih antara BFS dan DFS
+
+Pilih BFS kalau kamu butuh jalur terpendek dalam jumlah langkah, atau kalau jawabannya kemungkinan dekat dari titik awal. Pilih DFS kalau kamu perlu menjelajahi seluruh cabang, misalnya menghitung total ukuran folder, mencari semua kombinasi, atau mendeteksi siklus. Memorinya juga berbeda. BFS menyimpan seluruh lapisan terluar sekaligus, yang bisa besar pada graf yang melebar. DFS cuma menyimpan satu jalur aktif, tapi bisa meluapkan call stack pada graf yang sangat dalam. Untuk graf berbobot, misalnya jalan dengan jarak berbeda, BFS biasa belum cukup dan kamu butuh algoritma seperti Dijkstra.
+
+Contoh yang kamu pakai sehari-hari: `npm install` menelusuri graf dependensi, dan `git log` menelusuri graf commit. Kalau ada siklus dependensi, penelusuran yang naif akan berputar tanpa henti, dan itulah alasan catatan kunjungan tadi penting.
+
+## Ringkasan
+
+- DFS turun sedalam mungkin lebih dulu dan cocok ditulis rekursif. BFS memakai queue dan menelusuri lapis demi lapis.
+- BFS menemukan jalur dengan jumlah langkah paling sedikit.
+- Pada graf yang bisa bersiklus, simpan simpul yang sudah dikunjungi.
+- Biaya penelusuran graf ialah O(V + E).

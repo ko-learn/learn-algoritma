@@ -1,0 +1,79 @@
+---
+title: Mengurutkan Data
+description: Memakai sort bawaan JavaScript dengan benar, dari jebakan urutan string sampai comparator beberapa kunci, dan memahami biaya O(n log n) serta kapan mengurutkan sekali layak dilakukan.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Hampir semua bahasa punya fungsi pengurutan yang sudah teruji, jadi kamu jarang perlu menulisnya sendiri. Yang perlu kamu kuasai ialah memakainya tanpa terkena jebakan.
+
+## Jebakan: urutan default itu urutan teks
+
+`Array.prototype.sort` tanpa argumen mengubah elemen jadi string lalu membandingkannya huruf demi huruf. Akibatnya angka 10 dianggap lebih kecil dari 9, karena "1" muncul sebelum "9".
+
+```js
+const nums = [10, 9, 1, 100];
+console.log([...nums].sort());
+console.log([...nums].sort((a, b) => a - b));
+```
+
+```text
+[ 1, 10, 100, 9 ]
+[ 1, 9, 10, 100 ]
+```
+
+Selalu beri comparator untuk angka. Fungsi `(a, b) => a - b` mengembalikan angka negatif kalau `a` harus di depan, positif kalau di belakang, dan nol kalau sama.
+
+## sort mengubah array asli
+
+`sort` mengurutkan di tempat, jadi array aslinya ikut berubah. Itu sering mengejutkan kalau array itu dipakai di bagian lain. Gunakan `toSorted`, yang mengembalikan salinan terurut dan membiarkan aslinya.
+
+```js
+const original = [3, 1, 2];
+const sorted = original.toSorted((a, b) => a - b);
+console.log(original, sorted);
+```
+
+```text
+[ 3, 1, 2 ] [ 1, 2, 3 ]
+```
+
+## Beberapa kunci sekaligus
+
+Untuk objek, comparator bisa menumpuk beberapa kriteria. Operator `||` jalan karena selisih nol dianggap salah, jadi kunci berikutnya baru dipakai kalau kunci pertama sama. Pengurutan di JavaScript stabil, artinya elemen yang dianggap sama tetap dalam urutan semula.
+
+```js
+const people = [
+  { name: 'Budi', age: 30 },
+  { name: 'Ani', age: 25 },
+  { name: 'Cici', age: 30 },
+];
+
+people.sort((a, b) => b.age - a.age || a.name.localeCompare(b.name));
+console.log(people.map((p) => p.name).join(', '));
+```
+
+```text
+Budi, Cici, Ani
+```
+
+## Biaya dan kapan layak mengurutkan
+
+Pengurutan bawaan berbiaya O(n log n). Itu lebih mahal dari satu kali pencarian linear O(n), tapi lebih murah dari banyak pencarian linear. Kalau kamu mencari berkali-kali di data yang sama, urutkan sekali lalu pakai binary search. Kalau cuma mencari sekali, pencarian linear sudah cukup.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Cari `.sort()` tanpa comparator pada angka, dan `sort` yang dipanggil di dalam loop. Yang pertama menghasilkan urutan salah tanpa error. Yang kedua mengurutkan ulang data yang sama berkali-kali.
+</Aside>
+
+## Mengurutkan teks
+
+Untuk teks yang dilihat pengguna, jangan memakai operator pembanding biasa pada string, karena itu membandingkan kode karakter, bukan urutan abjad. Huruf besar bisa muncul sebelum semua huruf kecil, dan huruf beraksen ikut kacau. Pakai `localeCompare`, yang mengikuti aturan bahasa, dan beri kode bahasanya, misalnya `'id'` untuk bahasa Indonesia.
+
+## Ringkasan
+
+- `sort()` tanpa comparator mengurutkan sebagai teks, jadi 10 muncul sebelum 9.
+- `sort` mengubah array aslinya. Pakai `toSorted` kalau aslinya harus utuh.
+- Comparator bisa menumpuk beberapa kunci dengan `||`, dan pengurutannya stabil.
+- Pengurutan O(n log n) layak kalau kamu mencari berkali-kali di data yang sama.

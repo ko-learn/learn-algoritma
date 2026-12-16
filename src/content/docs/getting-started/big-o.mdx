@@ -1,0 +1,99 @@
+---
+title: Big-O, Cara Mengukur Pertumbuhan
+description: Memahami Big-O sebagai ukuran seberapa cepat jumlah langkah tumbuh saat data membesar, lewat hitungan langkah nyata untuk O(1), O(n), O(n²), dan O(log n).
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Dua kode bisa sama-sama benar, tapi yang satu selesai sekejap dan yang lain membuat server kehabisan napas saat datanya membesar. Big-O ialah bahasa untuk membedakan keduanya.
+
+## Mengukur pertumbuhan, bukan detik
+
+Big-O menjawab satu pertanyaan: kalau datanya jadi sepuluh kali lebih banyak, jumlah langkahnya naik berapa kali? Detik bergantung pada mesin dan beban saat itu, tapi jumlah langkah bisa dihitung dan dibandingkan di mana saja.
+
+Contoh ini menghitung langkah dari satu loop tunggal dan satu loop bersarang.
+
+```js
+function linear(n) {
+  let steps = 0;
+  for (let i = 0; i < n; i++) steps++;
+  return steps;
+}
+
+function quadratic(n) {
+  let steps = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) steps++;
+  }
+  return steps;
+}
+
+for (const n of [10, 100, 1000]) {
+  console.log(n, linear(n), quadratic(n));
+}
+```
+
+```text
+10 10 100
+100 100 10000
+1000 1000 1000000
+```
+
+Loop tunggal tumbuh lurus: data sepuluh kali lipat, langkah sepuluh kali lipat. Ini disebut O(n). Loop bersarang tumbuh kuadrat: data sepuluh kali lipat, langkah seratus kali lipat. Ini O(n²). Di seribu data keduanya masih terasa ringan, tapi di sejuta data loop bersarang berarti satu triliun langkah.
+
+## Konstanta dibuang
+
+Kode dengan dua loop berurutan menjalankan 2n langkah, tapi Big-O tetap menulisnya O(n). Yang dilihat cuma bentuk pertumbuhannya, bukan angka di depannya. Suku yang lebih kecil juga dibuang: n² + n tetap O(n²), karena saat n besar, n² mendominasi.
+
+```js
+function twoLoops(n) {
+  let steps = 0;
+  for (let i = 0; i < n; i++) steps++;
+  for (let i = 0; i < n; i++) steps++;
+  return steps;
+}
+
+console.log(twoLoops(10), twoLoops(1000));
+```
+
+```text
+20 2000
+```
+
+## Logaritma: membelah dua
+
+Ada kelas yang tumbuh sangat pelan, yaitu O(log n). Kelas ini muncul kalau tiap langkah membuang separuh data. Seribu data selesai dalam sekitar sepuluh langkah, dan sejuta data dalam sekitar dua puluh.
+
+```js
+function halvings(n) {
+  let steps = 0;
+  while (n > 1) {
+    n = Math.floor(n / 2);
+    steps++;
+  }
+  return steps;
+}
+
+console.log(halvings(8), halvings(1024), halvings(1_000_000));
+```
+
+```text
+3 10 19
+```
+
+<Aside type="caution" title="Big-O bukan vonis">
+Big-O hanya bicara soal data besar. Di data kecil, kode O(n²) yang sederhana kadang lebih cepat daripada kode O(n log n) yang rumit. Ukur dulu, seperti di bab berikutnya.
+</Aside>
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat agent menulis fungsi yang memproses daftar, tanyakan berapa besar daftar itu di production. Lalu cari loop di dalam loop, dan panggilan seperti `includes` atau `indexOf` di dalam loop. Itu O(n²) yang tersembunyi.
+</Aside>
+
+## Ringkasan
+
+- Big-O mengukur seberapa cepat jumlah langkah tumbuh saat data membesar, bukan lamanya dalam detik.
+- Loop tunggal ialah O(n), loop bersarang O(n²), dan membelah dua berulang kali O(log n).
+- Konstanta dan suku yang lebih kecil dibuang, karena yang menentukan ialah bentuk pertumbuhan.
+- Di data kecil, kode yang kompleks secara teori belum tentu lebih lambat. Ukur sebelum memutuskan.

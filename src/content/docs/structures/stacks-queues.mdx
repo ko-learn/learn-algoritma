@@ -1,0 +1,105 @@
+---
+title: Stack dan Queue
+description: Memahami stack (terakhir masuk, pertama keluar) dan queue (pertama masuk, pertama keluar), kapan memakainya, dan jebakan biaya shift pada array.
+sidebar:
+  order: 2
+---
+
+Stack dan queue bukan tipe baru di JavaScript. Keduanya ialah aturan memakai array: dari ujung mana data masuk dan keluar.
+
+## Stack: terakhir masuk, pertama keluar
+
+Bayangkan tumpukan piring: kamu menaruh dan mengambil dari atas. Di array, `push` menaruh dan `pop` mengambil, dua-duanya O(1). Stack muncul di tombol undo, riwayat panggilan fungsi, dan pengecekan kurung seimbang.
+
+Contoh berikut memeriksa apakah kurung dalam sebuah string seimbang.
+
+```js
+function balanced(text) {
+  const pairs = { ')': '(', ']': '[', '}': '{' };
+  const stack = [];
+  for (const ch of text) {
+    if ('([{'.includes(ch)) stack.push(ch);
+    else if (ch in pairs) {
+      if (stack.pop() !== pairs[ch]) return false;
+    }
+  }
+  return stack.length === 0;
+}
+
+console.log(balanced('{a: [1, (2)]}'));
+console.log(balanced('{a: [1, (2])}'));
+```
+
+```text
+true
+false
+```
+
+Setiap kurung buka masuk ke stack. Saat kurung tutup muncul, yang di atas stack harus pasangannya.
+
+## Queue: pertama masuk, pertama keluar
+
+Queue bekerja seperti antrean kasir. Data masuk dari belakang dan keluar dari depan. Dengan array, `push` untuk masuk dan `shift` untuk keluar. Queue dipakai untuk antrean tugas dan penelusuran graf, yang kamu temui di bab BFS.
+
+```js
+const queue = [];
+queue.push('tugas A');
+queue.push('tugas B');
+queue.push('tugas C');
+
+console.log(queue.shift());
+console.log(queue.shift());
+console.log(queue.length);
+```
+
+```text
+tugas A
+tugas B
+1
+```
+
+## Jebakan: shift itu mahal
+
+Di array, `shift` menggeser semua elemen sisanya, jadi biayanya O(n) pada kasus umum. Untuk antrean kecil nggak terasa. Untuk antrean puluhan ribu elemen, pakai indeks kepala sebagai penanda.
+
+```js
+class Queue {
+  #items = [];
+  #head = 0;
+
+  push(x) {
+    this.#items.push(x);
+  }
+
+  shift() {
+    if (this.#head >= this.#items.length) return undefined;
+    return this.#items[this.#head++];
+  }
+
+  get size() {
+    return this.#items.length - this.#head;
+  }
+}
+
+const q = new Queue();
+q.push(1);
+q.push(2);
+console.log(q.shift(), q.size);
+```
+
+```text
+1 1
+```
+
+Versi ini nggak menggeser apa pun, jadi `shift` tetap O(1). Kekurangannya, memori elemen lama baru dibebaskan kalau array dibuat ulang, jadi untuk antrean yang berjalan lama kamu perlu membersihkannya sesekali.
+
+## Memilih di antara keduanya
+
+Pertanyaannya sederhana: pekerjaan mana yang harus diselesaikan dulu, yang paling baru atau yang paling lama? Kalau yang paling baru, itu stack, misalnya riwayat halaman di browser atau tindakan yang bisa dibatalkan. Kalau yang paling lama, itu queue, misalnya tugas yang menunggu pekerja atau permintaan yang menunggu giliran. Ada juga antrean prioritas, yang mengeluarkan elemen berdasarkan nilai pentingnya, bukan urutan masuk. JavaScript nggak punya struktur itu bawaan, tapi untuk data kecil kamu bisa membuatnya dari array yang diurutkan.
+
+## Ringkasan
+
+- Stack: terakhir masuk, pertama keluar, dengan `push` dan `pop` yang O(1).
+- Queue: pertama masuk, pertama keluar, dengan `push` dan `shift`.
+- `shift` pada array besar bisa O(n), jadi untuk antrean besar pakai indeks kepala.
+- Stack cocok untuk undo dan kurung seimbang, queue cocok untuk antrean tugas dan BFS.

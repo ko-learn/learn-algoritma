@@ -1,0 +1,83 @@
+---
+title: Array, Set, dan Map
+description: Memilih antara array, Set, dan Map berdasarkan biaya mencari, menyisipkan, dan menghapus, dengan hitungan langkah untuk tiap pilihan.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Memilih struktur data berarti memilih operasi mana yang murah. Tiga struktur bawaan JavaScript, yaitu array, `Set`, dan `Map`, cukup untuk sebagian besar pekerjaan.
+
+## Array: cepat diakses, lambat dicari
+
+Array menyimpan data berurutan. Mengambil elemen lewat indeks itu O(1), tapi mencari nilai lewat `includes` atau `indexOf` harus menengok satu per satu, jadi O(n). Menyisipkan di depan dengan `unshift` juga O(n), karena semua elemen digeser.
+
+```js
+const users = ['ani', 'budi', 'cici', 'dedi'];
+console.log(users[2]);
+console.log(users.indexOf('dedi'));
+console.log(users.includes('eka'));
+```
+
+```text
+cici
+3
+false
+```
+
+## Set: cepat menjawab "sudah ada?"
+
+`Set` menyimpan nilai unik dan menjawab `has` dalam O(1) rata-rata. Kalau kamu sering bertanya apakah sebuah nilai sudah ada, `Set` hampir selalu lebih tepat daripada array.
+
+```js
+const seen = new Set();
+for (const word of ['a', 'b', 'a', 'c', 'b']) seen.add(word);
+console.log(seen.size, seen.has('c'), seen.has('z'));
+console.log([...seen]);
+```
+
+```text
+3 true false
+[ 'a', 'b', 'c' ]
+```
+
+## Map: cepat mencari lewat kunci
+
+`Map` menyimpan pasangan kunci dan nilai, dan mengambilnya lewat kunci dalam O(1) rata-rata. Berbeda dengan objek biasa, kunci `Map` boleh bertipe apa pun dan urutan penyisipannya terjaga.
+
+Contoh berikut mengubah daftar pengguna menjadi `Map` supaya pencarian lewat id nggak perlu menyusuri array.
+
+```js
+const list = [
+  { id: 7, name: 'Ani' },
+  { id: 9, name: 'Budi' },
+  { id: 12, name: 'Cici' },
+];
+
+const byId = new Map(list.map((u) => [u.id, u]));
+console.log(byId.get(9).name);
+console.log(byId.has(1));
+```
+
+```text
+Budi
+false
+```
+
+Mengubah array menjadi `Map` butuh satu kali O(n). Kalau kamu mencari berkali-kali, biaya itu cepat tertutup.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Cari pola `array.find(...)` atau `array.includes(...)` di dalam loop pada hasil kerja agent. Pola itu O(n²). Minta agent membangun `Map` atau `Set` sekali di luar loop, lalu cek apakah hasil tes yang sama tetap lolos.
+</Aside>
+
+## Kapan objek biasa cukup
+
+Objek biasa juga bisa berfungsi seperti `Map`, dan untuk kunci berupa string yang jumlahnya tetap, itu sering lebih tepat, terutama kalau datanya dikirim sebagai JSON. Pilih `Map` kalau kuncinya bisa apa saja, kalau kamu sering menambah dan menghapus, atau kalau kamu butuh jumlah elemen lewat `size`. Pilih `Set` alih-alih array saat urutan nggak penting dan nilainya harus unik. Dan kalau datanya cuma beberapa elemen, array biasa tetap pilihan terbaik karena paling sederhana.
+
+## Ringkasan
+
+- Array cepat diakses lewat indeks, tapi mencari nilai di dalamnya O(n).
+- `Set` cocok untuk menjawab "sudah ada atau belum" dalam O(1) rata-rata.
+- `Map` cocok untuk mencari data lewat kunci, dan kuncinya boleh bertipe apa pun.
+- Membangun `Map` atau `Set` sekali di luar loop sering mengubah O(n²) menjadi O(n).

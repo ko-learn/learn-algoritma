@@ -1,0 +1,94 @@
+---
+title: Pola Hash Map
+description: Tiga pola hash map yang sering muncul, yaitu menghitung frekuensi, mencari pasangan dengan satu lintasan, dan mengelompokkan data lewat kunci yang dihitung.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Banyak soal yang terlihat butuh loop bersarang selesai lebih cepat kalau kamu menyimpan apa yang sudah dilihat di sebuah `Map`. Tiga pola di bab ini muncul terus dalam praktik.
+
+## Menghitung frekuensi
+
+Pola paling dasar: berapa kali tiap nilai muncul. Kuncinya nilai, isinya jumlah. Operator `??` memberi angka awal nol untuk kunci yang belum ada.
+
+```js
+function countWords(words) {
+  const counts = new Map();
+  for (const word of words) {
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+  }
+  return counts;
+}
+
+console.log(countWords(['a', 'b', 'a', 'c', 'a']));
+```
+
+```text
+Map(3) { 'a' => 3, 'b' => 1, 'c' => 1 }
+```
+
+Satu lintasan, biaya O(n). Tanpa `Map`, kamu harus menghitung tiap kata dengan loop sendiri, dan hasilnya O(n²).
+
+## Mencari pasangan dalam satu lintasan
+
+Soal klasik: dua angka di daftar yang jumlahnya sama dengan target. Alih-alih mencoba semua pasangan, simpan tiap angka yang sudah dilewati beserta indeksnya. Untuk angka baru, tanyakan apakah pasangan yang dibutuhkan, yaitu `target - angka`, sudah pernah terlihat.
+
+```js
+function twoSum(nums, target) {
+  const seen = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const need = target - nums[i];
+    if (seen.has(need)) return [seen.get(need), i];
+    seen.set(nums[i], i);
+  }
+  return null;
+}
+
+console.log(twoSum([2, 7, 11, 15], 9), twoSum([3, 2, 4], 6));
+```
+
+```text
+[ 0, 1 ] [ 1, 2 ]
+```
+
+Kamu menukar memori dengan waktu: `Map` memakai tempat tambahan sebesar O(n), tapi waktunya turun dari O(n²) ke O(n).
+
+## Mengelompokkan lewat kunci yang dihitung
+
+Pola ketiga: kunci nggak diambil langsung dari data, melainkan dihitung. Untuk mengelompokkan anagram, kunci tiap kata ialah huruf-hurufnya yang sudah diurutkan. Kata yang beranagram menghasilkan kunci yang sama.
+
+```js
+function groupAnagrams(words) {
+  const groups = new Map();
+  for (const word of words) {
+    const key = [...word].sort().join('');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(word);
+  }
+  return [...groups.values()];
+}
+
+const result = groupAnagrams(['listen', 'silent', 'enlist', 'google', 'gogole', 'cat']);
+console.log(result.map((group) => group.join('+')).join(' | '));
+```
+
+```text
+listen+silent+enlist | google+gogole | cat
+```
+
+<Aside type="caution" title="Perhatikan kunci objek">
+Kalau kuncinya objek atau array, `Map` membandingkannya lewat referensi, bukan isi. Ubah dulu jadi string, seperti `join('')` di atas atau `JSON.stringify`, supaya dua kunci yang isinya sama dianggap sama.
+</Aside>
+
+## Harga yang dibayar
+
+Tabel hash nggak gratis. Setiap `Map` memakai memori tambahan, dan untuk data kecil, pencarian linear di array sering sama cepatnya atau malah lebih cepat karena nggak perlu menghitung hash. Selain itu, waktu O(1) di sini ialah rata-rata. Pada kasus buruk, banyak kunci bertabrakan dan operasinya melambat, walau mesin JavaScript modern jarang sampai ke sana. Jadi pakai pola ini kalau datanya cukup besar atau pencariannya berulang, dan jangan memaksakannya untuk daftar sepuluh elemen. Satu hal lagi: urutan iterasi `Map` mengikuti urutan penyisipan, jadi kamu bisa mengandalkannya saat hasilnya perlu berurutan.
+
+## Ringkasan
+
+- Menghitung frekuensi: `counts.set(x, (counts.get(x) ?? 0) + 1)`.
+- Mencari pasangan: simpan yang sudah dilihat, lalu tanyakan apakah pendampingnya sudah ada.
+- Mengelompokkan: hitung kunci dari data, lalu kumpulkan data dengan kunci yang sama.
+- Pola ini menukar memori O(n) dengan waktu yang turun dari O(n²) ke O(n).

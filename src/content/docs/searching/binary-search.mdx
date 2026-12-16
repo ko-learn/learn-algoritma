@@ -1,0 +1,92 @@
+---
+title: Binary Search
+description: Mencari di data terurut dengan membuang separuh kandidat di tiap langkah, membandingkan jumlah langkahnya dengan pencarian linear, dan memakai lower bound untuk mencari batas.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Mencari satu nama di buku telepon nggak dilakukan dari halaman pertama. Kamu membuka di tengah, lihat apakah targetnya di sebelum atau sesudah, lalu membuang separuhnya. Itulah binary search.
+
+## Syarat: data harus terurut
+
+Binary search hanya bekerja kalau datanya sudah terurut. Setiap langkah membandingkan target dengan elemen tengah, lalu membuang separuh yang pasti nggak memuat target. Karena data dibelah terus, biayanya O(log n).
+
+```js
+function binarySearch(sorted, target) {
+  let lo = 0;
+  let hi = sorted.length - 1;
+  let steps = 0;
+  while (lo <= hi) {
+    steps++;
+    const mid = Math.floor((lo + hi) / 2);
+    if (sorted[mid] === target) return { index: mid, steps };
+    if (sorted[mid] < target) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return { index: -1, steps };
+}
+
+const data = Array.from({ length: 1000 }, (_, i) => i * 2);
+console.log(binarySearch(data, 1500));
+console.log(binarySearch(data, 1501));
+```
+
+```text
+{ index: 750, steps: 9 }
+{ index: -1, steps: 10 }
+```
+
+Seribu data cukup dicari dengan sembilan atau sepuluh langkah. Pencarian linear untuk target yang sama butuh 751 langkah. Selisih ini makin lebar: untuk sejuta data, binary search masih sekitar dua puluh langkah.
+
+## Pembagian yang rawan salah
+
+Binary search terkenal mudah salah di batas. Tiga kesalahan yang sering muncul: memakai operator lebih kecil padahal seharusnya lebih kecil sama dengan di kondisi loop, lupa menambah atau mengurangi satu saat memperbarui `lo` dan `hi`, dan menghitung `mid` dengan cara yang meluap di bahasa yang punya batas integer. Di JavaScript bagian terakhir aman, tapi dua yang pertama tetap berlaku.
+
+## Lower bound: mencari batas
+
+Sering kamu bukan mencari nilai tepat, melainkan posisi pertama yang nilainya paling kecil tapi masih lebih besar atau sama dengan target. Itu disebut lower bound, dan berguna untuk menyisipkan data ke daftar terurut atau menghitung berapa elemen yang lebih kecil dari target.
+
+```js
+function lowerBound(sorted, target) {
+  let lo = 0;
+  let hi = sorted.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (sorted[mid] < target) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+const prices = [1, 3, 3, 5, 8];
+console.log(lowerBound(prices, 3), lowerBound(prices, 4), lowerBound(prices, 9));
+```
+
+```text
+1 3 5
+```
+
+Hasil pertama menunjuk kemunculan pertama angka 3. Hasil kedua menunjuk posisi tempat angka 4 seharusnya disisipkan. Hasil ketiga sama dengan panjang array, tandanya target lebih besar dari semua elemen.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent menulis binary search sendiri, uji tiga kasus batas: array kosong, target lebih kecil dari semua elemen, dan target lebih besar dari semua elemen. Itu tempat kesalahan satu-per-satu paling sering bersembunyi.
+</Aside>
+
+## Binary search pada jawaban
+
+Binary search nggak harus dipakai pada array. Kapan pun kamu punya pertanyaan ya atau nggak yang jawabannya berubah satu kali ketika nilai dinaikkan, kamu bisa mencari titik perubahannya. Contohnya mencari rilis pertama yang rusak dari seribu rilis, kalau kamu punya tes yang bisa menjawab apakah sebuah rilis rusak. Itu persis cara kerja `git bisect`, yang dibahas di Learn Debugging.
+
+Cara berpikirnya sama: tentukan rentang awal, uji titik tengah, buang separuh yang pasti salah. Kuncinya ialah memastikan pertanyaannya monoton, artinya begitu jawabannya berubah, ia nggak kembali lagi. Kalau jawabannya naik-turun, binary search akan menyesatkan tanpa memberi peringatan apa pun.
+
+## Kapan jangan dipakai
+
+Kalau datanya belum terurut dan cuma dicari sekali, pencarian linear lebih murah daripada mengurutkan dulu. Kalau datanya kecil, selisihnya nggak terasa dan kode yang lebih sederhana menang.
+
+## Ringkasan
+
+- Binary search butuh data terurut dan membuang separuh kandidat di tiap langkah, jadi biayanya O(log n).
+- Seribu data cukup sekitar sepuluh langkah, sejuta data sekitar dua puluh.
+- Kesalahan umum ada di batas loop dan di penyesuaian `lo` dan `hi`.
+- Lower bound mencari posisi pertama yang nilainya sama atau lebih besar dari target.

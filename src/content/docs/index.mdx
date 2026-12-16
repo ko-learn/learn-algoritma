@@ -1,0 +1,229 @@
+---
+title: Learn Algoritma
+description: "Belajar algoritma dan struktur data dalam bahasa Indonesia dengan JavaScript: Big-O, array, hash map, stack, queue, binary search, rekursi, graf, dan cara menemukan kode lambat buatan AI."
+template: splash
+hero:
+  tagline: Kode yang jalan di data kecil bisa mati di data besar. Pelajari cara mengukur dan memilih struktur data yang tepat, termasuk saat mereview kode buatan AI.
+  image:
+    file: ../../assets/hero.svg
+    alt: ""
+  actions:
+    - text: Mulai belajar
+      link: getting-started/big-o/
+      icon: right-arrow
+    - text: Langsung ke Binary Search
+      link: searching/binary-search/
+      variant: minimal
+---
+
+import { Icon } from '@astrojs/starlight/components';
+
+<div class="home-stats">
+	<div><strong>12</strong><span>bab pendek</span></div>
+	<div><strong>6</strong><span>bagian materi</span></div>
+	<div><strong>33</strong><span>blok kode untuk dicoba</span></div>
+</div>
+
+## Isi materi
+
+<div class="home-chapters">
+
+<section class="chap" data-section="getting-started" data-total="2">
+<img class="chap__art" src="sections/getting-started.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Mulai
+
+<p class="chap__desc">Big-O sebagai cara mengukur pertumbuhan, dan cara menghitung langkah nyata.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Mulai">
+<form method="dialog" class="chap__dialog-head"><strong>Mulai</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="getting-started/big-o/" title="Memahami Big-O sebagai ukuran seberapa cepat jumlah langkah tumbuh saat data membesar, lewat hitungan langkah nyata untuk O(1), O(n), O(n²), dan O(log n).">Big-O, Cara Mengukur Pertumbuhan</a><small>3 mnt</small></li>
+<li><a href="getting-started/measuring-cost/" title="Membandingkan dua implementasi dengan menghitung operasi dan mengukur waktu, lalu mengulang pengukuran supaya hasilnya nggak menipu.">Mengukur Biaya Nyata</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="structures" data-total="2">
+<img class="chap__art" src="sections/structures.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Struktur Data
+
+<p class="chap__desc">Array, Set, Map, stack, dan queue: kapan memakai yang mana.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Struktur Data">
+<form method="dialog" class="chap__dialog-head"><strong>Struktur Data</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="structures/arrays-sets-maps/" title="Memilih antara array, Set, dan Map berdasarkan biaya mencari, menyisipkan, dan menghapus, dengan hitungan langkah untuk tiap pilihan.">Array, Set, dan Map</a><small>3 mnt</small></li>
+<li><a href="structures/stacks-queues/" title="Memahami stack (terakhir masuk, pertama keluar) dan queue (pertama masuk, pertama keluar), kapan memakainya, dan jebakan biaya shift pada array.">Stack dan Queue</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="searching" data-total="2">
+<img class="chap__art" src="sections/searching.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Cari dan Urutkan
+
+<p class="chap__desc">Binary search dan pengurutan beserta biayanya.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Cari dan Urutkan">
+<form method="dialog" class="chap__dialog-head"><strong>Cari dan Urutkan</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="searching/binary-search/" title="Mencari di data terurut dengan membuang separuh kandidat di tiap langkah, membandingkan jumlah langkahnya dengan pencarian linear, dan memakai lower bound untuk mencari batas.">Binary Search</a><small>4 mnt</small></li>
+<li><a href="searching/sorting/" title="Memakai sort bawaan JavaScript dengan benar, dari jebakan urutan string sampai comparator beberapa kunci, dan memahami biaya O(n log n) serta kapan mengurutkan sekali layak dilakukan.">Mengurutkan Data</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="patterns" data-total="2">
+<img class="chap__art" src="sections/patterns.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Pola Soal
+
+<p class="chap__desc">Two pointers, sliding window, dan pola hash map yang sering muncul.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Pola Soal">
+<form method="dialog" class="chap__dialog-head"><strong>Pola Soal</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="patterns/two-pointers-sliding-window/" title="Dua pola yang mengubah loop bersarang O(n²) menjadi satu lintasan O(n), lewat contoh mencari pasangan berjumlah tertentu dan jendela terbaik di sebuah daftar.">Two Pointers dan Sliding Window</a><small>3 mnt</small></li>
+<li><a href="patterns/hash-map-patterns/" title="Tiga pola hash map yang sering muncul, yaitu menghitung frekuensi, mencari pasangan dengan satu lintasan, dan mengelompokkan data lewat kunci yang dihitung.">Pola Hash Map</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="recursion" data-total="2">
+<img class="chap__art" src="sections/recursion.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Rekursi dan Graf
+
+<p class="chap__desc">Rekursi, pohon, dan penelusuran graf dengan BFS dan DFS.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Rekursi dan Graf">
+<form method="dialog" class="chap__dialog-head"><strong>Rekursi dan Graf</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="recursion/recursion-basics/" title="Memahami rekursi lewat kasus dasar dan langkah rekursif, melihat apa yang terjadi pada call stack, dan mengenali kapan rekursi aman dipakai.">Dasar Rekursi</a><small>3 mnt</small></li>
+<li><a href="recursion/trees-graphs/" title="Menelusuri pohon dan graf dengan DFS rekursif dan BFS berbasis queue, termasuk mencari jalur terpendek dan menghindari loop tak berujung pada graf bersiklus.">Pohon dan Graf dengan BFS dan DFS</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+<section class="chap" data-section="practice" data-total="2">
+<img class="chap__art" src="sections/practice.svg" alt="" width="240" height="96" loading="lazy" />
+
+### Praktik
+
+<p class="chap__desc">Memoization, dan mengenali kode lambat dalam hasil kerja AI agent.</p>
+<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+
+<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+
+<dialog class="chap__dialog" aria-label="Daftar bab Praktik">
+<form method="dialog" class="chap__dialog-head"><strong>Praktik</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+
+<ol class="chap__list">
+<li><a href="practice/dynamic-programming-intro/" title="Mengubah rekursi eksponensial menjadi linear dengan menyimpan hasil sub-masalah, lalu menyusunnya dari bawah ke atas pada soal koin minimum.">Memoization dan Pengantar Dynamic Programming</a><small>3 mnt</small></li>
+<li><a href="practice/reviewing-ai-complexity/" title="Mengenali pola O(n²) tersembunyi dalam kode buatan AI dan membuktikannya dengan uji pertumbuhan, yaitu membandingkan jumlah operasi saat input digandakan.">Mengenali Kode Lambat dari AI Agent</a><small>3 mnt</small></li>
+</ol>
+
+</dialog>
+
+</section>
+
+</div>
+
+<div class="home-sample">
+
+<div class="home-sample__text">
+
+## Seperti ini isi babnya
+
+Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
+
+<a class="sample-link" href="searching/binary-search/">Dari bab Binary Search</a>
+
+</div>
+
+<div class="hero-term"><div class="hero-term__bar"><span>binary.js</span></div><pre>{"const n = 1_000_000;\nconsole.log(Math.ceil(Math.log2(n)));"}</pre><pre>{"20"}</pre></div>
+
+</div>
+
+## Cocok untuk siapa
+
+<div class="fit">
+<div><Icon name="open-book" /><strong>Cocok untuk</strong><ul><li>Developer pemula yang ingin fondasi yang kuat</li><li>Yang ingin tahu kenapa satu kode lebih cepat dari kode lain</li><li>Yang mereview kode buatan AI dan perlu menilai efisiensinya</li></ul></div>
+<div><Icon name="setting" /><strong>Perlu disiapkan</strong><ul><li>JavaScript dasar dan Node.js 22 ke atas</li><li>Paham array, objek, dan fungsi</li><li>Matematika SMA sudah cukup</li></ul></div>
+<div><Icon name="approve-check" /><strong>Setelah selesai</strong><ul><li>Bisa membaca dan menyebut kompleksitas kode</li><li>Bisa memilih struktur data untuk satu masalah</li><li>Bisa menemukan loop bersarang yang boros</li></ul></div>
+</div>
+
+## Jalur belajar
+
+<ol class="path">
+<li><strong>Mulai</strong><span><a href="getting-started/big-o/">Big-O, Cara Mengukur Pertumbuhan</a><a href="getting-started/measuring-cost/">Mengukur Biaya Nyata</a></span></li>
+<li><strong>Struktur Data</strong><span><a href="structures/arrays-sets-maps/">Array, Set, dan Map</a><a href="structures/stacks-queues/">Stack dan Queue</a></span></li>
+<li><strong>Cari dan Urutkan</strong><span><a href="searching/binary-search/">Binary Search</a><a href="searching/sorting/">Mengurutkan Data</a></span></li>
+<li><strong>Pola Soal</strong><span><a href="patterns/two-pointers-sliding-window/">Two Pointers dan Sliding Window</a><a href="patterns/hash-map-patterns/">Pola Hash Map</a></span></li>
+<li><strong>Rekursi dan Graf</strong><span><a href="recursion/recursion-basics/">Dasar Rekursi</a><a href="recursion/trees-graphs/">Pohon dan Graf dengan BFS dan DFS</a></span></li>
+<li><strong>Praktik</strong><span><a href="practice/dynamic-programming-intro/">Memoization dan Pengantar Dynamic Programming</a><a href="practice/reviewing-ai-complexity/">Mengenali Kode Lambat dari AI Agent</a></span></li>
+</ol>
+
+## Cara belajar di sini
+
+<div class="how">
+<div><Icon name="document" /><strong>Bab pendek</strong><span>Rata-rata 3 menit per bab</span></div>
+<div><Icon name="laptop" /><strong>Bisa dicoba</strong><span>Contoh jalan di komputermu</span></div>
+<div><Icon name="approve-check" /><strong>Output dicek</strong><span>Cocokkan hasil baris demi baris</span></div>
+<div><Icon name="star" /><strong>Progres tersimpan</strong><span>Centang bab di browsermu</span></div>
+</div>
+
+## Pertanyaan umum
+
+<div class="faq">
+<details>
+<summary>Apakah ini persiapan wawancara?</summary>
+<p>Sebagian iya, tapi tujuan utamanya memahami biaya kode yang kamu tulis atau terima sehari-hari.</p>
+</details>
+<details>
+<summary>Perlu jago matematika?</summary>
+<p>Nggak. Yang dipakai cuma hitungan sederhana dan sedikit logaritma, dan semuanya dijelaskan dengan contoh.</p>
+</details>
+<details>
+<summary>Kenapa JavaScript?</summary>
+<p>Contohnya bisa langsung jalan di Node.js, dan konsepnya sama di bahasa lain.</p>
+</details>
+</div>
+
+<div class="cta">
+<div><strong>Mulai dari bab 1</strong><span>Big-O, Cara Mengukur Pertumbuhan</span></div>
+<a href="getting-started/big-o/">Buka bab</a>
+</div>

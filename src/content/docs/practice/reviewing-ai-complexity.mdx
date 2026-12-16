@@ -1,0 +1,88 @@
+---
+title: Mengenali Kode Lambat dari AI Agent
+description: Mengenali pola O(n²) tersembunyi dalam kode buatan AI dan membuktikannya dengan uji pertumbuhan, yaitu membandingkan jumlah operasi saat input digandakan.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Kode buatan agent biasanya benar untuk contoh kecil di prompt. Masalahnya baru muncul saat datanya seribu kali lebih besar. Di bab ini kamu belajar mencurigai kodenya dan membuktikan kecurigaan itu.
+
+## Pola yang perlu dicurigai
+
+Tiga pola ini sering menyelinap karena bentuknya kelihatan rapi dan ringkas.
+
+```js title="Pola yang perlu dicurigai"
+// 1. Pencarian di array di dalam loop
+for (const order of orders) {
+  const user = users.find((u) => u.id === order.userId);
+}
+
+// 2. Cek duplikat dengan includes di dalam loop
+const unique = [];
+for (const x of items) {
+  if (!unique.includes(x)) unique.push(x);
+}
+
+// 3. Menyalin array di setiap iterasi
+const total = items.reduce((acc, x) => [...acc, x.price], []);
+```
+
+Ketiganya O(n²): `find` dan `includes` menyusuri array di setiap putaran, dan spread menyalin seluruh isi `acc` tiap kali. Perbaikannya sudah kamu kenal: bangun `Map` atau `Set` sekali di luar loop, dan pakai `push` alih-alih spread.
+
+## Uji pertumbuhan
+
+Jangan cuma percaya mata. Buktikan dengan menggandakan input dan melihat berapa kali lipat jumlah operasinya naik. Rasio sekitar 2 berarti linear, sekitar 4 berarti kuadrat.
+
+```js
+function dedupeSlow(items) {
+  let ops = 0;
+  const out = [];
+  for (const x of items) {
+    ops += out.length;
+    if (!out.includes(x)) out.push(x);
+  }
+  return ops;
+}
+
+function dedupeFast(items) {
+  let ops = 0;
+  const seen = new Set();
+  for (const x of items) {
+    ops++;
+    seen.add(x);
+  }
+  return ops;
+}
+
+const input = (n) => Array.from({ length: n }, (_, i) => i);
+const ratio = (fn, n) => fn(input(2 * n)) / fn(input(n));
+
+console.log(ratio(dedupeSlow, 1000).toFixed(1), ratio(dedupeFast, 1000).toFixed(1));
+```
+
+```text
+4.0 2.0
+```
+
+Rasio 4,0 untuk versi lambat membuktikannya kuadrat. Rasio 2,0 untuk versi `Set` menunjukkan linear. Di praktik kamu bisa mengganti penghitung operasi dengan `performance.now()` pada input besar, asalkan hasilnya diulang.
+
+## Tentukan dulu batas datanya
+
+Optimasi hanya perlu kalau datanya memang bisa besar. Fungsi O(n²) untuk daftar sepuluh pilihan menu bukan masalah. Fungsi yang sama untuk sejuta baris pesanan ialah masalah. Tanyakan ke diri sendiri, dan ke agent, berapa data terbesar yang akan sampai ke fungsi ini.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Tambahkan batas data ke prompt: "Fungsi ini menerima sampai 500.000 elemen. Jelaskan kompleksitasnya dan sertakan uji yang menggandakan input." Lalu jalankan uji itu sendiri, jangan hanya membaca penjelasannya.
+</Aside>
+
+## Jangan lupa memori dan I/O
+
+Kompleksitas waktu bukan satu-satunya sumber masalah. Agent juga sering memuat seluruh berkas ke memori padahal bisa dibaca per baris, atau menjalankan satu query database di dalam loop sehingga seribu baris berarti seribu perjalanan jaringan. Itu pola N+1, dan biayanya jauh lebih besar daripada loop di memori. Saat mereview, ikuti perjalanan datanya: dari mana datang, berapa kali menyentuh disk atau jaringan, dan seberapa banyak yang ditahan sekaligus di memori.
+
+## Ringkasan
+
+- `find`, `includes`, dan spread di dalam loop ialah sumber O(n²) yang paling sering.
+- Perbaikan umum: bangun `Map` atau `Set` sekali di luar loop, dan pakai `push` alih-alih spread.
+- Uji pertumbuhan membandingkan operasi pada input n dan 2n: rasio sekitar 2 linear, sekitar 4 kuadrat.
+- Tentukan batas data terbesar dulu, supaya kamu hanya mengoptimalkan yang memang perlu.
