@@ -24,10 +24,10 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 | Folder | Topics |
 |---|---|
 | `getting-started/` | Big-O, Cara Mengukur Pertumbuhan, Mengukur Biaya Nyata |
-| `structures/` | Array, Set, dan Map, Stack dan Queue |
-| `searching/` | Binary Search, Mengurutkan Data |
-| `patterns/` | Two Pointers dan Sliding Window, Pola Hash Map |
-| `recursion/` | Dasar Rekursi, Pohon dan Graf dengan BFS dan DFS |
+| `structures/` | Array, Set, dan Map, Stack dan Queue, Heap dan Priority Queue |
+| `searching/` | Binary Search, Mengurutkan Data, Mencari Teks dalam Teks |
+| `patterns/` | Two Pointers dan Sliding Window, Pola Hash Map, Algoritma Greedy |
+| `recursion/` | Dasar Rekursi, Pohon dan Graf dengan BFS dan DFS, Backtracking |
 | `practice/` | Memoization dan Pengantar Dynamic Programming, Mengenali Kode Lambat dari AI Agent |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.

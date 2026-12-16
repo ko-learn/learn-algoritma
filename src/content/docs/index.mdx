@@ -19,9 +19,9 @@ hero:
 import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-stats">
-	<div><strong>12</strong><span>bab pendek</span></div>
+	<div><strong>16</strong><span>bab pendek</span></div>
 	<div><strong>6</strong><span>bagian materi</span></div>
-	<div><strong>33</strong><span>blok kode untuk dicoba</span></div>
+	<div><strong>41</strong><span>blok kode untuk dicoba</span></div>
 </div>
 
 ## Isi materi
@@ -50,15 +50,15 @@ import { Icon } from '@astrojs/starlight/components';
 
 </section>
 
-<section class="chap" data-section="structures" data-total="2">
+<section class="chap" data-section="structures" data-total="3">
 <img class="chap__art" src="sections/structures.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Struktur Data
 
 <p class="chap__desc">Array, Set, Map, stack, dan queue: kapan memakai yang mana.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Struktur Data">
 <form method="dialog" class="chap__dialog-head"><strong>Struktur Data</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -66,21 +66,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="structures/arrays-sets-maps/" title="Memilih antara array, Set, dan Map berdasarkan biaya mencari, menyisipkan, dan menghapus, dengan hitungan langkah untuk tiap pilihan.">Array, Set, dan Map</a><small>3 mnt</small></li>
 <li><a href="structures/stacks-queues/" title="Memahami stack (terakhir masuk, pertama keluar) dan queue (pertama masuk, pertama keluar), kapan memakainya, dan jebakan biaya shift pada array.">Stack dan Queue</a><small>3 mnt</small></li>
+<li><a href="structures/heap-priority-queue/" title="Mengambil elemen terkecil atau terbesar dengan cepat lewat heap, membangunnya dari array, dan memakainya untuk masalah top-k tanpa mengurutkan seluruh data.">Heap dan Priority Queue</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="searching" data-total="2">
+<section class="chap" data-section="searching" data-total="3">
 <img class="chap__art" src="sections/searching.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Cari dan Urutkan
 
 <p class="chap__desc">Binary search dan pengurutan beserta biayanya.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Cari dan Urutkan">
 <form method="dialog" class="chap__dialog-head"><strong>Cari dan Urutkan</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -88,21 +89,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="searching/binary-search/" title="Mencari di data terurut dengan membuang separuh kandidat di tiap langkah, membandingkan jumlah langkahnya dengan pencarian linear, dan memakai lower bound untuk mencari batas.">Binary Search</a><small>4 mnt</small></li>
 <li><a href="searching/sorting/" title="Memakai sort bawaan JavaScript dengan benar, dari jebakan urutan string sampai comparator beberapa kunci, dan memahami biaya O(n log n) serta kapan mengurutkan sekali layak dilakukan.">Mengurutkan Data</a><small>3 mnt</small></li>
+<li><a href="searching/string-matching/" title="Dari pencarian sederhana sampai ide di balik algoritma yang lebih cepat, termasuk kenapa mencari substring bisa lambat dan kapan metode bawaan sudah cukup.">Mencari Teks dalam Teks</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="patterns" data-total="2">
+<section class="chap" data-section="patterns" data-total="3">
 <img class="chap__art" src="sections/patterns.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Pola Soal
 
 <p class="chap__desc">Two pointers, sliding window, dan pola hash map yang sering muncul.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Pola Soal">
 <form method="dialog" class="chap__dialog-head"><strong>Pola Soal</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -110,21 +112,22 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="patterns/two-pointers-sliding-window/" title="Dua pola yang mengubah loop bersarang O(n²) menjadi satu lintasan O(n), lewat contoh mencari pasangan berjumlah tertentu dan jendela terbaik di sebuah daftar.">Two Pointers dan Sliding Window</a><small>3 mnt</small></li>
 <li><a href="patterns/hash-map-patterns/" title="Tiga pola hash map yang sering muncul, yaitu menghitung frekuensi, mencari pasangan dengan satu lintasan, dan mengelompokkan data lewat kunci yang dihitung.">Pola Hash Map</a><small>3 mnt</small></li>
+<li><a href="patterns/greedy/" title="Memilih langkah terbaik saat ini di setiap tahap, kapan cara ini menghasilkan jawaban optimal, dan contoh penukaran koin yang menunjukkan kapan greedy menipu.">Algoritma Greedy</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
 
 </section>
 
-<section class="chap" data-section="recursion" data-total="2">
+<section class="chap" data-section="recursion" data-total="3">
 <img class="chap__art" src="sections/recursion.svg" alt="" width="240" height="96" loading="lazy" />
 
 ### Rekursi dan Graf
 
 <p class="chap__desc">Rekursi, pohon, dan penelusuran graf dengan BFS dan DFS.</p>
-<p class="chap__meta">2 bab · sekitar 5 menit<em data-progress></em></p>
+<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
 
 <dialog class="chap__dialog" aria-label="Daftar bab Rekursi dan Graf">
 <form method="dialog" class="chap__dialog-head"><strong>Rekursi dan Graf</strong><button type="submit" aria-label="Tutup">&times;</button></form>
@@ -132,6 +135,7 @@ import { Icon } from '@astrojs/starlight/components';
 <ol class="chap__list">
 <li><a href="recursion/recursion-basics/" title="Memahami rekursi lewat kasus dasar dan langkah rekursif, melihat apa yang terjadi pada call stack, dan mengenali kapan rekursi aman dipakai.">Dasar Rekursi</a><small>3 mnt</small></li>
 <li><a href="recursion/trees-graphs/" title="Menelusuri pohon dan graf dengan DFS rekursif dan BFS berbasis queue, termasuk mencari jalur terpendek dan menghindari loop tak berujung pada graf bersiklus.">Pohon dan Graf dengan BFS dan DFS</a><small>3 mnt</small></li>
+<li><a href="recursion/backtracking/" title="Menjelajahi kemungkinan dengan mencoba, memeriksa, dan mundur saat jalan buntu, dengan contoh subset dan kombinasi yang memenuhi syarat serta cara memangkas pencarian.">Backtracking</a><small>3 mnt</small></li>
 </ol>
 
 </dialog>
@@ -190,10 +194,10 @@ Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
 
 <ol class="path">
 <li><strong>Mulai</strong><span><a href="getting-started/big-o/">Big-O, Cara Mengukur Pertumbuhan</a><a href="getting-started/measuring-cost/">Mengukur Biaya Nyata</a></span></li>
-<li><strong>Struktur Data</strong><span><a href="structures/arrays-sets-maps/">Array, Set, dan Map</a><a href="structures/stacks-queues/">Stack dan Queue</a></span></li>
-<li><strong>Cari dan Urutkan</strong><span><a href="searching/binary-search/">Binary Search</a><a href="searching/sorting/">Mengurutkan Data</a></span></li>
-<li><strong>Pola Soal</strong><span><a href="patterns/two-pointers-sliding-window/">Two Pointers dan Sliding Window</a><a href="patterns/hash-map-patterns/">Pola Hash Map</a></span></li>
-<li><strong>Rekursi dan Graf</strong><span><a href="recursion/recursion-basics/">Dasar Rekursi</a><a href="recursion/trees-graphs/">Pohon dan Graf dengan BFS dan DFS</a></span></li>
+<li><strong>Struktur Data</strong><span><a href="structures/arrays-sets-maps/">Array, Set, dan Map</a><a href="structures/stacks-queues/">Stack dan Queue</a><a href="structures/heap-priority-queue/">Heap dan Priority Queue</a></span></li>
+<li><strong>Cari dan Urutkan</strong><span><a href="searching/binary-search/">Binary Search</a><a href="searching/sorting/">Mengurutkan Data</a><a href="searching/string-matching/">Mencari Teks dalam Teks</a></span></li>
+<li><strong>Pola Soal</strong><span><a href="patterns/two-pointers-sliding-window/">Two Pointers dan Sliding Window</a><a href="patterns/hash-map-patterns/">Pola Hash Map</a><a href="patterns/greedy/">Algoritma Greedy</a></span></li>
+<li><strong>Rekursi dan Graf</strong><span><a href="recursion/recursion-basics/">Dasar Rekursi</a><a href="recursion/trees-graphs/">Pohon dan Graf dengan BFS dan DFS</a><a href="recursion/backtracking/">Backtracking</a></span></li>
 <li><strong>Praktik</strong><span><a href="practice/dynamic-programming-intro/">Memoization dan Pengantar Dynamic Programming</a><a href="practice/reviewing-ai-complexity/">Mengenali Kode Lambat dari AI Agent</a></span></li>
 </ol>
 

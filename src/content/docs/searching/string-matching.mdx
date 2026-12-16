@@ -1,0 +1,82 @@
+---
+title: Mencari Teks dalam Teks
+description: Dari pencarian sederhana sampai ide di balik algoritma yang lebih cepat, termasuk kenapa mencari substring bisa lambat dan kapan metode bawaan sudah cukup.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Mencari kata dalam dokumen terasa sepele, dan untuk sebagian besar kasus metode bawaan sudah cukup. Tapi memahami cara kerjanya menjelaskan kenapa sebagian pencarian terasa lambat, dan kapan perlu cara lain.
+
+![Ilustrasi untuk bab Mencari Teks dalam Teks](../../../assets/chapter-art/searching-string-matching.svg)
+
+## Pencarian naif
+
+Cara paling lugas: geser pola satu posisi demi satu, dan di tiap posisi bandingkan karakter satu per satu. Kita tambahkan penghitung supaya jumlah perbandingannya terlihat.
+
+```js
+function naiveSearch(text, pattern) {
+  let comparisons = 0;
+  for (let i = 0; i <= text.length - pattern.length; i++) {
+    let j = 0;
+    while (j < pattern.length) {
+      comparisons++;
+      if (text[i + j] !== pattern[j]) break;
+      j++;
+    }
+    if (j === pattern.length) return { index: i, comparisons };
+  }
+  return { index: -1, comparisons };
+}
+
+console.log(naiveSearch('the quick brown fox', 'brown'));
+console.log(naiveSearch('aaaaaaaaaaaaaaaaaaab', 'aaaaab'));
+```
+
+```text
+{ index: 10, comparisons: 15 }
+{ index: 14, comparisons: 90 }
+```
+
+Pada teks biasa, perbandingannya sedikit karena kebanyakan posisi langsung gagal di karakter pertama. Pada teks yang repetitif, seperti banyak huruf `a`, hampir tiap posisi cocok sampai hampir akhir sebelum gagal, sehingga jumlahnya melonjak. Kasus terburuknya sebanding dengan panjang teks dikali panjang pola.
+
+## Ide di balik algoritma lebih cepat
+
+Algoritma seperti KMP dan Boyer-Moore menghindari perbandingan yang terbuang. KMP menyimpan tabel yang memberi tahu seberapa jauh pola bisa digeser tanpa membandingkan ulang karakter yang sudah cocok. Boyer-Moore membandingkan dari belakang pola dan sering melompat beberapa karakter sekaligus. Hasilnya waktu yang sebanding dengan panjang teks, bukan hasil kali.
+
+Kamu jarang perlu menulisnya sendiri, tapi ide umumnya berguna: informasi dari percobaan yang gagal bisa dipakai supaya nggak mengulang pekerjaan.
+
+## Metode bawaan sudah cepat
+
+Untuk pencarian sekali jalan di JavaScript, `includes` dan `indexOf` sudah dioptimalkan oleh mesinnya. Jangan menulis ulang kecuali kamu mengukur bahwa itu bottleneck.
+
+```js
+const text = 'the quick brown fox jumps over the lazy dog';
+console.log(text.indexOf('fox'));
+console.log(text.includes('cat'));
+console.log([...text.matchAll(/the/g)].map((m) => m.index));
+```
+
+```text
+16
+false
+[ 0, 31 ]
+```
+
+`matchAll` dengan ekspresi reguler menemukan semua kemunculan sekaligus beserta posisinya. Untuk banyak pencarian pada teks yang sama, membangun indeks sekali lalu mencari berulang jauh lebih murah daripada memindai teks berulang kali.
+
+## Banyak pola, banyak dokumen
+
+Kalau kamu mencari ribuan kata sekaligus atau mencari di jutaan dokumen, pemindaian biasa nggak cukup. Di situ struktur seperti trie, indeks terbalik, atau mesin pencari khusus yang bekerja. Pelajaran dari bab hash map berlaku lagi: biaya dipindahkan dari saat mencari ke saat menyiapkan indeks.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent menulis pencarian sendiri di dalam loop pada data besar, tanyakan apakah metode bawaan atau indeks sudah cukup. Uji dengan input repetitif seperti string panjang berisi satu huruf, karena di situlah pencarian naif melambat.
+</Aside>
+
+## Ringkasan
+
+- Pencarian naif menggeser pola per posisi, dan kasus terburuknya panjang teks dikali panjang pola.
+- Teks repetitif memicu kasus terburuk itu.
+- KMP dan Boyer-Moore memakai informasi percobaan gagal supaya nggak mengulang perbandingan.
+- Metode bawaan sudah cepat, dan untuk banyak pencarian, bangun indeks dulu.

@@ -1,0 +1,110 @@
+---
+title: Heap dan Priority Queue
+description: Mengambil elemen terkecil atau terbesar dengan cepat lewat heap, membangunnya dari array, dan memakainya untuk masalah top-k tanpa mengurutkan seluruh data.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Bayangkan antrean di rumah sakit: yang paling gawat dilayani lebih dulu, bukan yang datang paling awal. Struktur data untuk itu ialah priority queue, dan implementasi yang paling umum ialah heap.
+
+![Ilustrasi untuk bab Heap dan Priority Queue](../../../assets/chapter-art/structures-heap-priority-queue.svg)
+
+## Min-heap dalam array
+
+Min-heap menjamin elemen terkecil selalu ada di puncak. Ia disimpan dalam array biasa: anak dari posisi `i` ada di `2i+1` dan `2i+2`, dan orang tuanya di `(i-1)/2`. Setiap orang tua nggak lebih besar dari anak-anaknya, dan itulah satu-satunya aturan.
+
+```js
+class MinHeap {
+  constructor() {
+    this.items = [];
+  }
+  push(value) {
+    this.items.push(value);
+    let i = this.items.length - 1;
+    while (i > 0) {
+      const parent = Math.floor((i - 1) / 2);
+      if (this.items[parent] <= this.items[i]) break;
+      [this.items[parent], this.items[i]] = [this.items[i], this.items[parent]];
+      i = parent;
+    }
+  }
+  pop() {
+    const top = this.items[0];
+    const last = this.items.pop();
+    if (this.items.length > 0) {
+      this.items[0] = last;
+      let i = 0;
+      while (true) {
+        let smallest = i;
+        const left = 2 * i + 1;
+        const right = 2 * i + 2;
+        if (left < this.items.length && this.items[left] < this.items[smallest]) smallest = left;
+        if (right < this.items.length && this.items[right] < this.items[smallest]) smallest = right;
+        if (smallest === i) break;
+        [this.items[smallest], this.items[i]] = [this.items[i], this.items[smallest]];
+        i = smallest;
+      }
+    }
+    return top;
+  }
+}
+
+const heap = new MinHeap();
+[5, 3, 8, 1, 9, 2].forEach((n) => heap.push(n));
+console.log(heap.pop(), heap.pop(), heap.pop());
+```
+
+```text
+1 2 3
+```
+
+Tiga pemanggilan `pop` mengembalikan 1, 2, 3 secara berurutan. Menambah dan mengambil masing-masing butuh waktu logaritmik, jauh lebih murah daripada mengurutkan ulang seluruh daftar tiap kali.
+
+## Masalah top-k
+
+Heap sangat berguna untuk menemukan k elemen terbesar dari data yang banyak. Pertahankan min-heap berukuran k: tiap elemen baru yang lebih besar dari puncak menggantikannya. Di akhir, heap berisi k terbesar, dan kita nggak pernah mengurutkan semuanya.
+
+```js
+function topK(numbers, k) {
+  const kept = [];
+  for (const n of numbers) {
+    if (kept.length < k) {
+      kept.push(n);
+      kept.sort((a, b) => a - b);
+    } else if (n > kept[0]) {
+      kept[0] = n;
+      kept.sort((a, b) => a - b);
+    }
+  }
+  return kept.reverse();
+}
+
+console.log(topK([4, 9, 1, 7, 3, 8, 2, 6], 3));
+```
+
+```text
+[ 9, 8, 7 ]
+```
+
+Contoh ini memakai `sort` pada array kecil berukuran k demi keterbacaan. Dengan heap sungguhan, tiap pembaruan jadi logaritmik terhadap k. Idenya sama: memori hanya sebesar k, bukan sebesar seluruh data, dan itu penting untuk aliran data yang sangat besar.
+
+## Kapan memakai heap
+
+Gunakan saat kamu berulang kali butuh elemen terkecil atau terbesar sambil data terus berubah: penjadwal tugas, algoritma jalur terpendek, dan menggabungkan banyak daftar terurut. Untuk sekali urut saja, `sort` biasa lebih sederhana. Bahasa lain punya heap bawaan, tapi JavaScript belum, jadi sering kamu menulis atau memakai pustaka.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent mengurutkan seluruh data hanya untuk mengambil beberapa elemen teratas, tanyakan apakah heap lebih cocok. Periksa juga implementasi heap buatannya dengan tes yang mengambil semua elemen dan memastikan urutannya naik.
+</Aside>
+
+## Menguji heap buatan sendiri
+
+Heap gampang salah di satu detail kecil, jadi uji dengan cara yang menangkapnya: masukkan banyak angka acak, ambil semuanya satu per satu, lalu pastikan urutannya naik dan jumlahnya sama dengan yang dimasukkan. Satu tes seperti itu menangkap hampir semua kesalahan indeks pada naik dan turunnya elemen.
+
+## Ringkasan
+
+- Heap menjaga elemen terkecil (atau terbesar) di puncak, disimpan dalam array.
+- Menambah dan mengambil puncak butuh waktu logaritmik.
+- Untuk top-k, pertahankan heap berukuran k alih-alih mengurutkan semua data.
+- Pakai saat butuh ekstrem berulang pada data yang berubah, bukan untuk sekali urut.

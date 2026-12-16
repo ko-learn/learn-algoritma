@@ -1,0 +1,109 @@
+---
+title: Backtracking
+description: Menjelajahi kemungkinan dengan mencoba, memeriksa, dan mundur saat jalan buntu, dengan contoh subset dan kombinasi yang memenuhi syarat serta cara memangkas pencarian.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Beberapa masalah nggak punya rumus langsung: cari kombinasi yang memenuhi syarat, susun jadwal tanpa bentrok, isi teka-teki. Backtracking menyelesaikannya dengan mencoba satu pilihan, melanjutkan, dan kalau buntu, mundur dan mencoba pilihan lain.
+
+![Ilustrasi untuk bab Backtracking](../../../assets/chapter-art/recursion-backtracking.svg)
+
+## Pola dasarnya
+
+Pada setiap langkah ada tiga hal: pilih satu kandidat, telusuri lebih dalam dengan pilihan itu, lalu batalkan pilihan untuk mencoba kandidat berikutnya. Rekursi cocok untuk ini karena "mundur" terjadi otomatis saat fungsi kembali.
+
+## Contoh: semua subset
+
+Daftar semua kemungkinan subset dari tiga angka. Untuk tiap angka ada dua pilihan: ikut atau nggak.
+
+```js
+function subsets(items) {
+  const result = [];
+  const current = [];
+
+  function explore(index) {
+    if (index === items.length) {
+      result.push([...current]);
+      return;
+    }
+    explore(index + 1);
+    current.push(items[index]);
+    explore(index + 1);
+    current.pop();
+  }
+
+  explore(0);
+  return result;
+}
+
+console.log(subsets([1, 2, 3]));
+```
+
+```text
+[
+  [],       [ 3 ],
+  [ 2 ],    [ 2, 3 ],
+  [ 1 ],    [ 1, 3 ],
+  [ 1, 2 ], [ 1, 2, 3 ]
+]
+```
+
+Hasilnya delapan subset, yaitu 2 pangkat 3. Perhatikan `current.pop()`: itulah langkah "mundur" yang membatalkan pilihan sebelum mencoba cabang lain. Lupa langkah ini ialah bug backtracking yang paling umum, karena pilihan lama bocor ke cabang berikutnya.
+
+## Menambah syarat dan pemangkasan
+
+Backtracking jadi berguna saat kita memangkas cabang yang pasti gagal. Contoh: cari kombinasi angka yang jumlahnya tepat 7. Kalau jumlah sementara sudah melebihi 7, nggak ada gunanya melanjutkan.
+
+```js
+function combinationSum(candidates, target) {
+  const result = [];
+  const current = [];
+
+  function explore(start, remaining) {
+    if (remaining === 0) {
+      result.push([...current]);
+      return;
+    }
+    for (let i = start; i < candidates.length; i++) {
+      const value = candidates[i];
+      if (value > remaining) continue;
+      current.push(value);
+      explore(i, remaining - value);
+      current.pop();
+    }
+  }
+
+  explore(0, target);
+  return result;
+}
+
+console.log(combinationSum([2, 3, 6, 7], 7));
+```
+
+```text
+[ [ 2, 2, 3 ], [ 7 ] ]
+```
+
+Dua kombinasi ditemukan: 2+2+3 dan 7. Baris `if (value > remaining) continue` memangkas cabang yang melebihi target. Tanpa pangkasan, program tetap benar tapi menjelajahi jauh lebih banyak kemungkinan.
+
+## Biaya dan batasnya
+
+Backtracking pada dasarnya mencoba kemungkinan, jadi biayanya bisa eksponensial. Ia cocok untuk ukuran kecil sampai sedang. Pemangkasan yang baik menentukan apakah ia selesai dalam sedetik atau dalam sehari. Kalau masalahnya punya sub-masalah yang berulang, pertimbangkan pemrograman dinamis.
+
+## Langkah merancang
+
+Tentukan apa itu satu pilihan, kapan solusi dianggap lengkap, dan kapan cabang bisa dibuang lebih awal. Tulis ketiganya dulu sebagai kalimat sebelum menulis kode. Dengan itu fungsinya hampir menulis dirinya sendiri.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Periksa dua hal di backtracking buatan agent: ada pembatalan pilihan (`pop` atau setara) setelah rekursi, dan hasil disalin saat disimpan (`[...current]`). Tanpa salinan, semua hasil menunjuk ke array yang sama dan berakhir kosong.
+</Aside>
+
+## Ringkasan
+
+- Backtracking mencoba pilihan, menelusuri lebih dalam, lalu membatalkan dan mencoba pilihan lain.
+- Pembatalan pilihan setelah rekursi wajib ada, kalau nggak hasilnya bocor ke cabang lain.
+- Pemangkasan cabang yang pasti gagal membuatnya praktis.
+- Biayanya bisa eksponensial, jadi cocok untuk ukuran kecil sampai sedang.

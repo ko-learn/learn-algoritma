@@ -1,0 +1,98 @@
+---
+title: Algoritma Greedy
+description: Memilih langkah terbaik saat ini di setiap tahap, kapan cara ini menghasilkan jawaban optimal, dan contoh penukaran koin yang menunjukkan kapan greedy menipu.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Algoritma greedy bekerja dengan sederhana: di setiap langkah, ambil pilihan yang tampak terbaik sekarang, dan jangan pernah menyesali. Kalau masalahnya cocok, hasilnya cepat dan optimal. Kalau nggak cocok, hasilnya terlihat meyakinkan tapi salah.
+
+![Ilustrasi untuk bab Algoritma Greedy](../../../assets/chapter-art/patterns-greedy.svg)
+
+## Contoh yang cocok: jadwal rapat
+
+Kamu punya satu ruang dan banyak permintaan rapat dengan waktu mulai dan selesai. Tujuannya muat sebanyak mungkin rapat. Strategi greedy yang terbukti benar: urutkan menurut waktu selesai, lalu ambil rapat berikutnya yang mulai setelah rapat terakhir yang diambil selesai.
+
+```js
+const meetings = [
+  { name: 'A', start: 9, end: 12 },
+  { name: 'B', start: 9, end: 10 },
+  { name: 'C', start: 10, end: 11 },
+  { name: 'D', start: 11, end: 13 },
+  { name: 'E', start: 12, end: 14 },
+];
+
+const sorted = [...meetings].sort((a, b) => a.end - b.end);
+const chosen = [];
+let lastEnd = 0;
+for (const m of sorted) {
+  if (m.start >= lastEnd) {
+    chosen.push(m.name);
+    lastEnd = m.end;
+  }
+}
+console.log(chosen);
+```
+
+```text
+[ 'B', 'C', 'D' ]
+```
+
+Memilih yang selesai paling awal menyisakan ruang terbanyak untuk rapat berikutnya, dan itu alasan intuitifnya. Kalau kita mengurutkan menurut waktu mulai atau durasi terpendek, hasilnya bisa lebih sedikit.
+
+## Saat greedy menipu: penukaran koin
+
+Menukar uang dengan koin sedikit mungkin tampak cocok untuk greedy: selalu ambil koin terbesar yang masih muat. Dengan pecahan 1, 5, 10, 25 itu benar. Tapi dengan pecahan lain, ia bisa salah.
+
+```js
+function greedyCoins(amount, coins) {
+  const sorted = [...coins].sort((a, b) => b - a);
+  const used = [];
+  for (const c of sorted) {
+    while (amount >= c) {
+      used.push(c);
+      amount -= c;
+    }
+  }
+  return used;
+}
+
+function bestCoins(amount, coins) {
+  const best = Array(amount + 1).fill(Infinity);
+  best[0] = 0;
+  for (let a = 1; a <= amount; a++) {
+    for (const c of coins) {
+      if (c <= a) best[a] = Math.min(best[a], best[a - c] + 1);
+    }
+  }
+  return best[amount];
+}
+
+const coins = [1, 3, 4];
+console.log('greedy:', greedyCoins(6, coins));
+console.log('optimal:', bestCoins(6, coins));
+```
+
+```text
+greedy: [ 4, 1, 1 ]
+optimal: 2
+```
+
+Untuk 6 dengan koin 1, 3, 4, greedy mengambil 4 lalu 1 dan 1, yaitu tiga koin. Padahal 3 dan 3 cukup dua koin. Pilihan yang terbaik sekarang (koin 4) menutup jalan menuju jawaban terbaik. Untuk kasus seperti ini, pemrograman dinamis yang dibahas di bab lain ialah alat yang benar.
+
+## Cara menilai apakah greedy aman
+
+Greedy benar kalau pilihan lokal terbaik selalu bisa menjadi bagian dari solusi optimal. Itu harus dibuktikan atau dicek dengan contoh pembanding, bukan diasumsikan. Cara praktisnya: bandingkan hasil greedy dengan solusi yang pasti benar (misalnya mencoba semua kemungkinan) pada banyak data kecil. Kalau ada satu saja yang berbeda, greedy nggak cocok.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Agent senang memakai greedy karena singkat. Untuk masalah optimasi, minta ia menjelaskan kenapa pilihan lokal aman, atau uji dengan pembanding brute force pada input kecil sebelum kamu percaya hasilnya.
+</Aside>
+
+## Ringkasan
+
+- Greedy memilih yang terbaik sekarang di tiap langkah, tanpa mundur.
+- Cocok untuk masalah seperti penjadwalan rapat, dengan urutan menurut waktu selesai.
+- Pada penukaran koin dengan pecahan tertentu, greedy bisa salah, dan DP yang benar.
+- Uji greedy dengan pembanding yang pasti benar pada input kecil.
