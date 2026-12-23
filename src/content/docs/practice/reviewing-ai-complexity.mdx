@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Agent-written code is usually right for the small example in the prompt. The problem only shows up when the data is a thousand times bigger. In this chapter you learn to suspect the code and to prove that suspicion.
+A bridge that holds one bicycle tells you nothing about a line of trucks. Code from an agent is similar: it's usually right for the small example in the prompt, and the trouble only starts when the data is a thousand times bigger. In this chapter you learn to spot that kind of code, and to prove that your suspicion is right.
 
 ![Illustration for the chapter Spotting Slow Code from an AI Agent](../../../assets/chapter-art/practice-reviewing-ai-complexity.svg)
 
 ## Patterns to be suspicious of
 
-These three patterns sneak in often because they look neat and short.
+These three patterns slip in often, because they look neat and short.
 
 ```js title="Patterns to be suspicious of"
 // 1. Array search inside a loop
@@ -31,11 +31,11 @@ for (const x of items) {
 const total = items.reduce((acc, x) => [...acc, x.price], []);
 ```
 
-All three are O(n²): `find` and `includes` walk through the array on every round, and spread copies the whole content of `acc` each time. The fixes are ones you already know: build a `Map` or a `Set` once outside the loop, and use `push` instead of spread.
+All three are O(n²). `find` and `includes` walk through the array on every round, and spread copies the whole content of `acc` each time. You already know the fixes: build a `Map` or a `Set` once outside the loop, and use `push` instead of spread.
 
 ## A growth test
 
-Don't just trust your eyes. Prove it by doubling the input and seeing how many times the number of operations goes up. A ratio of about 2 means linear, and about 4 means quadratic.
+Don't just trust your eyes. Double the input and see how many times the number of operations goes up. A ratio of about 2 means linear, and about 4 means quadratic.
 
 ```js
 function dedupeSlow(items) {
@@ -68,23 +68,24 @@ console.log(ratio(dedupeSlow, 1000).toFixed(1), ratio(dedupeFast, 1000).toFixed(
 4.0 2.0
 ```
 
-A ratio of 4.0 for the slow version proves it is quadratic. A ratio of 2.0 for the `Set` version shows it is linear. In practice you can replace the operation counter with `performance.now()` on large input, as long as the result is repeated.
+The slow version has a ratio of 4.0, which tells you it's quadratic. The `Set` version has a ratio of 2.0, so it's linear. In real work you can measure with `performance.now()` on large input instead of counting operations, as long as you repeat the measurement.
 
 ## Decide the data limit first
 
-Optimization is only needed if the data can really get big. An O(n²) function for a list of ten menu options is no problem. The same function for a million order rows is a problem. Ask yourself, and the agent, how much data at most will reach this function.
+You only need to optimize if the data can really get big. An O(n²) function for a list of ten menu options is no problem. The same function for a million order rows is. Ask yourself, and the agent, how much data can reach this function at most.
 
 <Aside type="tip" title="If an AI agent does the work">
-Add the data limit to the prompt: "This function receives up to 500,000 elements. Explain its complexity and include a test that doubles the input." Then run that test yourself, don't just read the explanation.
+Put the data limit in the prompt: "This function receives up to 500,000 elements. Explain its complexity and include a test that doubles the input." Then run that test yourself. Don't just read the explanation.
 </Aside>
 
 ## Don't forget memory and I/O
 
-Time complexity isn't the only source of trouble. Agents also often load a whole file into memory when it could be read line by line, or run one database query inside a loop so a thousand rows means a thousand network trips. That is the N+1 pattern, and its cost is far bigger than a loop in memory. When reviewing, follow the journey of the data: where it comes from, how many times it touches disk or network, and how much is held in memory at once.
+Slow code isn't only about the number of steps. Agents also often load a whole file into memory when they could read it line by line. Or they run one database query inside a loop, so a thousand rows means a thousand trips over the network. That's called the N+1 pattern, and it costs far more than a loop in memory.
+
+When you review code, follow the data on its way: where it comes from, how many times it touches the disk or the network, and how much of it sits in memory at once.
 
 ## Summary
 
-- `find`, `includes`, and spread inside a loop are the most common sources of O(n²).
-- The usual fix: build a `Map` or `Set` once outside the loop, and use `push` instead of spread.
-- A growth test compares operations at input n and 2n: a ratio of about 2 is linear, about 4 is quadratic.
-- Set the biggest data limit first, so you only optimize what really needs it.
+`find`, `includes`, and spread inside a loop are the most common causes of O(n²). The usual fix is to build a `Map` or `Set` once outside the loop, and to use `push` instead of spread. To prove it, compare the operations for input n and 2n. A ratio of about 2 is linear, and about 4 is quadratic.
+
+Decide the biggest data size first, so you only optimize what really needs it.

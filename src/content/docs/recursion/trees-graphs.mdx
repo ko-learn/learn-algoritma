@@ -5,13 +5,13 @@ sidebar:
   order: 2
 ---
 
-Trees and graphs are everywhere: folder structures, package dependencies, road maps, and relationships between users. Two ways of walking them, DFS and BFS, cover most needs.
+Imagine exploring a building you've never been in. You can follow one hallway all the way to its end before you try another. Or you can check every room near the entrance first, then the rooms a bit further away. The first way is DFS, the second is BFS. Trees and graphs are everywhere (folder structures, package dependencies, road maps, relationships between users), and these two ways of walking through them cover most of what you need.
 
 ![Illustration for the chapter Trees and Graphs with BFS and DFS](../../../assets/chapter-art/recursion-trees-graphs.svg)
 
 ## Trees and DFS
 
-A tree is a graph with no cycles where each node has children. DFS (depth-first search) goes as deep as possible down one branch before moving to another, and it is a natural fit for recursion.
+A tree is a graph with no cycles, where each node has children. DFS (depth-first search) goes as deep as it can down one branch before it moves to another, so it's a natural fit for recursion.
 
 ```js
 const tree = {
@@ -37,11 +37,11 @@ console.log(sum(tree), depth(tree));
 10 3
 ```
 
-Every node is visited once, so the cost is O(n) for n nodes.
+You visit every node once, so the cost is O(n) for n nodes.
 
 ## Graphs and BFS
 
-Graphs are usually stored as an adjacency list. BFS (breadth-first search) walks layer by layer using a queue: all the direct neighbors first, then their neighbors. Because of that, BFS finds the path with the fewest steps.
+A graph is usually stored as an adjacency list, meaning a list of neighbors for each node. BFS (breadth-first search) uses a queue to walk layer by layer: first all the direct neighbors, then their neighbors. That's why BFS finds the path with the fewest steps.
 
 ```js
 const graph = {
@@ -77,11 +77,11 @@ console.log(shortest(graph, 'A', 'F').join(' > '));
 A > B > D > F
 ```
 
-There are three steps from A to F, and BFS guarantees there is no shorter path. The `visited` set stops a node from being processed many times.
+It takes three steps to get from A to F, and BFS guarantees that no path is shorter. The `visited` set stops a node from being processed many times.
 
 ## Cycles need a visit record
 
-On a graph that can loop, DFS with no visit record will spin forever. Always keep the nodes that have been visited.
+If a graph has a cycle, a DFS that doesn't remember where it has been will go around forever. Always keep track of the nodes you've visited.
 
 ```js
 const cyclic = { A: ['B'], B: ['C'], C: ['A', 'D'], D: [] };
@@ -101,17 +101,18 @@ console.log([...reachable(cyclic, 'A')].join(','));
 A,B,C,D
 ```
 
-The cycle A, B, C goes back to A, but `seen` stops that loop. The total cost on a graph is O(V + E): the number of nodes plus the number of edges.
+A, B, and C form a cycle that leads back to A, but `seen` stops the loop. The total cost on a graph is O(V + E): the number of nodes plus the number of edges.
 
 ## Choosing between BFS and DFS
 
-Choose BFS when you need the shortest path in number of steps, or when the answer is likely close to the starting point. Choose DFS when you need to explore whole branches, for example adding up the total size of a folder, finding all combinations, or detecting a cycle. Memory differs too. BFS keeps the whole outermost layer at once, which can be big on a graph that widens. DFS only keeps one active path, but can overflow the call stack on a very deep graph. For a weighted graph, for example roads with different distances, plain BFS isn't enough and you need an algorithm like Dijkstra.
+Choose BFS when you need the path with the fewest steps, or when the answer is probably close to where you start. Choose DFS when you need to explore whole branches, for example to add up the total size of a folder, to find all combinations, or to detect a cycle.
 
-Examples you use every day: `npm install` walks a dependency graph, and `git log` walks a commit graph. If there is a dependency cycle, a naive walk would spin without end, and that is why the visit record above matters.
+They use memory differently too. BFS keeps the whole outer layer at once, which can be big on a graph that gets wide. DFS only keeps one active path, but it can overflow the call stack on a very deep graph. For a weighted graph, for example roads with different distances, plain BFS isn't enough, and you need an algorithm like Dijkstra.
+
+You use this every day without noticing: `npm install` walks a dependency graph, and `git log` walks a commit graph. If your dependencies contain a cycle, a naive walk would never end. That's why you need the record of visited nodes from above.
 
 ## Summary
 
-- DFS goes as deep as possible first and suits a recursive write-up. BFS uses a queue and walks layer by layer.
-- BFS finds the path with the fewest steps.
-- On a graph that can have cycles, keep the nodes already visited.
-- The cost of walking a graph is O(V + E).
+DFS goes as deep as it can first, and it's natural to write with recursion. BFS uses a queue and walks layer by layer, so it finds the path with the fewest steps.
+
+On a graph that can have cycles, keep track of the nodes you've already visited. Walking a whole graph costs O(V + E).

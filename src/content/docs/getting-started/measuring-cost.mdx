@@ -5,13 +5,13 @@ sidebar:
   order: 2
 ---
 
-Big-O gives direction, but a good decision needs numbers. In this chapter you count operations and measure time in a way that is hard to fool.
+Big-O is like a map: it shows you which road is longer, but it doesn't tell you how long today's drive will take. To make a good decision you also need numbers. In this chapter you'll count operations and measure time in a way that's hard to fool.
 
 ![Illustration for the chapter Measuring the Real Cost](../../../assets/chapter-art/getting-started-measuring-cost.svg)
 
 ## Counting operations
 
-The most stable way to compare two pieces of code is to count how many times the core work is done. The number is the same on any machine. This example looks for duplicates in a list in two ways: comparing every pair, and recording values already seen in a `Set`.
+The most stable way to compare two pieces of code is to count how many times they do the core work. You get the same number on any machine. This example looks for duplicates in a list in two ways. One compares every pair, and the other records the values it has already seen in a `Set`.
 
 ```js
 function slow(arr) {
@@ -44,7 +44,7 @@ console.log(slow(data), fast(data));
 { dup: false, ops: 4950 } { dup: false, ops: 100 }
 ```
 
-The first way makes 4950 comparisons for 100 items, but the second takes just 100 steps. The gap widens fast as the data grows.
+The first way makes 4950 comparisons for 100 items, while the second takes just 100 steps. The gap gets wider fast as the data grows.
 
 ## Measuring time
 
@@ -83,11 +83,11 @@ console.log('Set is faster:', time(() => fast(big)) < time(() => slow(big)));
 Set is faster: true
 ```
 
-This example only prints the comparison, not the milliseconds, because millisecond numbers change on every machine and every run.
+This example only prints which one is faster. It doesn't print milliseconds, because those change on every machine and in every run.
 
 ## One measurement is not enough
 
-The first measurement is often slower because the JavaScript engine is still warming up the code. Run it several times and take the median, not the average, so one random spike doesn't wreck the result.
+The first measurement is often slower, because the JavaScript engine is still warming up the code. So run it several times and take the median, not the average. That way one random spike can't ruin the result.
 
 ```js
 function median(values) {
@@ -104,15 +104,16 @@ console.log(median([12, 11, 400, 13, 12]));
 12
 ```
 
-Look at the second example: one spike of 400 doesn't change the result. The average would be 89, a number that represents none of the measurements.
+Look at the second example: one spike of 400 doesn't change the result. The average would be 89, a number that looks like none of the measurements.
 
 ## What is worth measuring
 
-Don't measure everything. Start with the part of the code that runs most often or holds users up the longest, and measure there. The Node.js built-in profiler helps find it: run the program with `node --cpu-prof`, then open the result file in the Performance panel of Chrome DevTools. The functions that take the most time are usually just one or two, and fixing them is worth far more than speeding up hundreds of other lines. Remember too that test data should look like real data. A function that is fast for a hundred sorted rows can be slow for a million random ones, and a small test on a laptop won't show it.
+You don't need to measure everything. Start with the code that runs most often, or the code that makes users wait the longest. The profiler built into Node.js helps you find it. Run the program with `node --cpu-prof`, then open the result file in the Performance panel of Chrome DevTools. Usually only one or two functions take most of the time, and fixing them is worth far more than speeding up hundreds of other lines.
+
+Also make sure your test data looks like real data. A function that's fast for a hundred sorted rows can be slow for a million random ones, and a small test on a laptop won't show you that.
 
 ## Summary
 
-- Counting operations gives the same number on every machine, so it suits comparing algorithms.
-- Real time is measured with `performance.now()`, and only helps when compared on the same machine.
-- Repeat the measurement and use the median so random spikes don't mislead.
-- Measure before optimizing, and stop once the result is fast enough.
+When you count operations, you get the same number on every machine, so it's a good way to compare algorithms. For real time, use `performance.now()`, and only compare results from the same machine. Repeat the measurement and use the median, so random spikes don't mislead you.
+
+Measure before you optimize, and stop once the result is fast enough.

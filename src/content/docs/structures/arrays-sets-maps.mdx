@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Choosing a data structure means choosing which operations are cheap. The three built-in JavaScript structures, array, `Set`, and `Map`, cover most of the work.
+Think of three ways to keep contacts: a numbered list, a guest list at the door, and a phone book. The numbered list is great when you know the number. The guest list quickly tells you whether someone is on it. The phone book takes you from a name to the details. Arrays, `Set`, and `Map` are the JavaScript versions of these three, and they cover most of your work. When you pick one, you're picking which operations are cheap.
 
 ![Illustration for the chapter Arrays, Sets, and Maps](../../../assets/chapter-art/structures-arrays-sets-maps.svg)
 
 ## Array: fast to access, slow to search
 
-An array keeps data in order. Getting an element by index is O(1), but searching for a value with `includes` or `indexOf` has to look at the elements one by one, so it is O(n). Inserting at the front with `unshift` is O(n) too, because every element is shifted.
+An array keeps data in order. Getting an element by index is O(1). Searching for a value with `includes` or `indexOf` is O(n), because it has to look at the elements one by one. Inserting at the front with `unshift` is O(n) too, because every element has to shift over.
 
 ```js
 const users = ['ani', 'budi', 'cici', 'dedi'];
@@ -46,9 +46,9 @@ console.log([...seen]);
 
 ## Map: fast lookups by key
 
-A `Map` stores key and value pairs, and gets them by key in O(1) on average. Unlike a plain object, the keys of a `Map` can be of any type, and insertion order is kept.
+A `Map` stores pairs of keys and values, and finds a value by its key in O(1) on average. Unlike in a plain object, the keys of a `Map` can be of any type. It also keeps the order in which you inserted things.
 
-The example below turns a list of users into a `Map` so that looking one up by id doesn't have to walk through an array.
+The example below turns a list of users into a `Map`. After that, looking up a user by id doesn't mean walking through an array.
 
 ```js
 const list = [
@@ -67,19 +67,18 @@ Budi
 false
 ```
 
-Turning an array into a `Map` costs O(n) once. If you search many times, that cost is quickly paid back.
+Turning an array into a `Map` costs O(n), once. If you search many times, you quickly earn that cost back.
 
 <Aside type="tip" title="If an AI agent does the work">
-Look for the pattern `array.find(...)` or `array.includes(...)` inside a loop in the agent's work. That pattern is O(n²). Ask the agent to build a `Map` or a `Set` once outside the loop, then check that the same tests still pass.
+Look for `array.find(...)` or `array.includes(...)` inside a loop in the agent's work. That pattern is O(n²). Ask the agent to build a `Map` or a `Set` once, outside the loop, then check that the same tests still pass.
 </Aside>
 
 ## When a plain object is enough
 
-A plain object can work like a `Map` too, and for string keys in a fixed number, it is often a better fit, especially if the data is sent as JSON. Choose a `Map` when the keys can be anything, when you add and delete often, or when you need the element count through `size`. Choose a `Set` instead of an array when order doesn't matter and the values must be unique. And if the data is only a few elements, a plain array is still the best choice because it is the simplest.
+A plain object can do the job of a `Map` too. For a fixed number of string keys it's often the better fit, especially if you send the data as JSON. Choose a `Map` when the keys can be anything, when you add and delete often, or when you need the number of elements through `size`. Choose a `Set` over an array when order doesn't matter and the values must be unique. And if you only have a few elements, a plain array is still the best choice, because it's the simplest.
 
 ## Summary
 
-- An array is fast to access by index, but searching for a value in it is O(n).
-- A `Set` suits answering "is it there or not" in O(1) on average.
-- A `Map` suits looking up data by key, and the key can be of any type.
-- Building a `Map` or `Set` once outside the loop often turns O(n²) into O(n).
+An array is fast when you access it by index, but searching for a value in it is O(n). A `Set` is good at answering "is it there or not" in O(1) on average. A `Map` is good at looking up data by key, and the key can be of any type.
+
+If you build a `Map` or `Set` once outside a loop, you often turn O(n²) into O(n).

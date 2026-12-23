@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Finding a word in a document feels trivial, and for most cases the built-in methods are enough. But understanding how it works explains why some searches feel slow, and when you need another way.
+Press Ctrl+F in a document and the word lights up right away. It feels like nothing, and most of the time the built-in methods are all you need. Still, if you know what happens underneath, you'll understand why some searches feel slow, and when you need another way.
 
 ![Illustration for the chapter Finding Text in Text](../../../assets/chapter-art/searching-string-matching.svg)
 
 ## The naive search
 
-The most direct way: slide the pattern one position at a time, and at each position compare the characters one by one. We add a counter so the number of comparisons is visible.
+Here's the most direct way. Slide the pattern along the text one position at a time, and at each position compare the characters one by one. We add a counter so you can see the number of comparisons.
 
 ```js
 function naiveSearch(text, pattern) {
@@ -39,17 +39,17 @@ console.log(naiveSearch('aaaaaaaaaaaaaaaaaaab', 'aaaaab'));
 { index: 14, comparisons: 90 }
 ```
 
-On ordinary text there are few comparisons, because most positions fail right at the first character. On repetitive text, like a lot of the letter `a`, almost every position matches until nearly the end before failing, so the count jumps. The worst case is proportional to the text length times the pattern length.
+On ordinary text there are few comparisons, because most positions already fail at the first character. On repetitive text, like a long run of the letter `a`, almost every position matches nearly to the end before it fails, so the count jumps. In the worst case, the cost is proportional to the text length times the pattern length.
 
 ## The idea behind faster algorithms
 
-Algorithms like KMP and Boyer-Moore avoid wasted comparisons. KMP keeps a table that tells it how far the pattern can be shifted without comparing characters that already matched again. Boyer-Moore compares from the back of the pattern and often jumps several characters at once. The result is time proportional to the text length, not a product.
+Algorithms like KMP and Boyer-Moore avoid those wasted comparisons. KMP keeps a table that says how far it can shift the pattern without comparing characters that already matched. Boyer-Moore compares from the back of the pattern and often jumps several characters at once. The time is then proportional to the text length alone, not to the two lengths multiplied.
 
-You rarely need to write them yourself, but the general idea is useful: information from a failed attempt can be used so you don't repeat work.
+You'll rarely need to write them yourself, but the idea behind them is useful everywhere: a failed attempt tells you something, and you can use that to avoid repeating work.
 
 ## The built-in methods are already fast
 
-For a one-off search in JavaScript, `includes` and `indexOf` are already optimized by the engine. Don't rewrite them unless you measured that they are the bottleneck.
+For a one-off search in JavaScript, the engine has already optimized `includes` and `indexOf`. Don't rewrite them unless you've measured that they're the bottleneck.
 
 ```js
 const text = 'the quick brown fox jumps over the lazy dog';
@@ -64,19 +64,22 @@ false
 [ 0, 31 ]
 ```
 
-`matchAll` with a regular expression finds every occurrence at once, together with its position. For many searches on the same text, building an index once and then searching repeatedly is far cheaper than scanning the text again and again.
+`matchAll` with a regular expression finds every occurrence at once, together with its position. If you run many searches on the same text, build an index once and search in that. It's far cheaper than scanning the text again and again.
 
 ## Many patterns, many documents
 
-If you search for thousands of words at once or search across millions of documents, plain scanning isn't enough. That is where structures like a trie, an inverted index, or a dedicated search engine do the work. The lesson from the hash map chapter applies again: the cost moves from search time to the time you prepare the index.
+If you search for thousands of words at once, or search across millions of documents, plain scanning isn't enough. That's a job for structures like a trie or an inverted index, or for a dedicated search engine. You've seen the idea with `Map` already: you spend time once to prepare the index, and in return each search is cheap.
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent writes its own search inside a loop on big data, ask whether a built-in method or an index is enough. Test with repetitive input like a long string of one letter, because that is where the naive search slows down.
+If an agent writes its own search inside a loop on big data, ask whether a built-in method or an index is enough. Test with repetitive input, like a long string of one letter, because that's where the naive search slows down.
 </Aside>
 
 ## Summary
 
-- The naive search slides the pattern position by position, and its worst case is text length times pattern length.
-- Repetitive text triggers that worst case.
-- KMP and Boyer-Moore use information from failed attempts so they don't repeat comparisons.
-- Built-in methods are already fast, and for many searches, build an index first.
+The naive search slides the pattern along position by position, and its worst case is the text length times the pattern length. Repetitive text triggers that worst case. KMP and Boyer-Moore use what they learn from failed attempts, so they don't repeat comparisons.
+
+The built-in methods are already fast. If you have many searches to run, build an index first.
+
+---
+
+**Reviewer's Note:** The basic version of Boyer-Moore can still need text length times pattern length comparisons in the worst case. It needs an extra rule (the Galil rule) to stay proportional to the text length. KMP has that guarantee without any extra rule.

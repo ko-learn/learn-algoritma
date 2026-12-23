@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Almost every language has a well-tested sort function, so you rarely need to write one yourself. What you need is to use it without falling into its traps.
+Sorting is a bit like making bread: worth understanding, but on most days you buy it from someone who does it well. Almost every language has a well-tested sort function, so you rarely need to write your own. What you do need is to use it without falling into its traps.
 
 ![Illustration for the chapter Sorting Data](../../../assets/chapter-art/searching-sorting.svg)
 
 ## The trap: the default order is text order
 
-`Array.prototype.sort` with no argument turns the elements into strings and compares them letter by letter. As a result the number 10 counts as smaller than 9, because "1" comes before "9".
+If you call `Array.prototype.sort` with no argument, it turns the elements into strings and compares them letter by letter. So the number 10 counts as smaller than 9, because "1" comes before "9".
 
 ```js
 const nums = [10, 9, 1, 100];
@@ -26,11 +26,11 @@ console.log([...nums].sort((a, b) => a - b));
 [ 1, 9, 10, 100 ]
 ```
 
-Always give numbers a comparator. The function `(a, b) => a - b` returns a negative number if `a` should go first, a positive number if it should go after, and zero if they are equal.
+Always give numbers a comparator, which is a function that compares two elements. `(a, b) => a - b` returns a negative number if `a` should go first, a positive number if it should go after, and zero if they're equal.
 
 ## sort changes the original array
 
-`sort` sorts in place, so the original array changes too. That often surprises people when the array is used somewhere else. Use `toSorted`, which returns a sorted copy and leaves the original alone.
+`sort` works in place, so the original array changes too. That often surprises people when the same array is used somewhere else. Use `toSorted` instead. It returns a sorted copy and leaves the original alone.
 
 ```js
 const original = [3, 1, 2];
@@ -44,7 +44,7 @@ console.log(original, sorted);
 
 ## Several keys at once
 
-For objects, a comparator can stack several criteria. The `||` operator works because a difference of zero counts as false, so the next key is only used when the first key is equal. Sorting in JavaScript is stable, which means elements that count as equal stay in their original order.
+For objects, a comparator can use several keys, one after another. The `||` operator makes this work: a difference of zero counts as false, so the next key is only used when the first one is equal. Sorting in JavaScript is also stable, which means that elements that count as equal stay in their original order.
 
 ```js
 const people = [
@@ -63,19 +63,18 @@ Budi, Cici, Ani
 
 ## Cost and when sorting is worth it
 
-The built-in sort costs O(n log n). That is more than one linear search at O(n), but less than many linear searches. If you search many times in the same data, sort once and then use binary search. If you only search once, linear search is enough.
+The built-in sort costs O(n log n). That's more than one linear search at O(n), but less than many linear searches. If you search the same data many times, sort it once and then use binary search. If you only search once, a linear search is enough.
 
 <Aside type="tip" title="If an AI agent does the work">
-Look for `.sort()` with no comparator on numbers, and for `sort` called inside a loop. The first gives a wrong order with no error. The second sorts the same data again and again.
+Look for `.sort()` with no comparator on numbers, and for `sort` called inside a loop. The first gives you a wrong order with no error. The second sorts the same data again and again.
 </Aside>
 
 ## Sorting text
 
-For text that users see, don't use the plain comparison operators on strings, because they compare character codes, not alphabetical order. Capital letters can come before all lowercase letters, and accented letters get mixed up. Use `localeCompare`, which follows the rules of a language, and give it a language code, for example `'en'` for English.
+For text that users will see, don't compare strings with the plain comparison operators. They compare character codes, not alphabetical order. Capital letters can end up before all the lowercase letters, and accented letters get mixed up. Use `localeCompare`, which follows the rules of a language, and give it a language code, for example `'en'` for English.
 
 ## Summary
 
-- `sort()` with no comparator sorts as text, so 10 comes before 9.
-- `sort` changes the original array. Use `toSorted` if the original must stay intact.
-- A comparator can stack several keys with `||`, and the sort is stable.
-- An O(n log n) sort is worth it when you search many times in the same data.
+`sort()` with no comparator sorts as text, so 10 comes before 9. It also changes the original array, so use `toSorted` if the original must stay as it is. A comparator can combine several keys with `||`, and the sort is stable.
+
+An O(n log n) sort is worth it when you search the same data many times.

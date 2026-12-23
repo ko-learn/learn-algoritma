@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Picture a hospital waiting line: the most serious case is treated first, not the one who arrived earliest. The data structure for that is a priority queue, and the most common implementation is a heap.
+Picture the waiting room of an emergency department. The most serious case goes first, not the person who arrived first. A priority queue is the data structure for that, and most of the time it's built with a heap.
 
 ![Illustration for the chapter Heaps and Priority Queues](../../../assets/chapter-art/structures-heap-priority-queue.svg)
 
 ## A min-heap in an array
 
-A min-heap guarantees the smallest element is always at the top. It is stored in a plain array: the children of position `i` are at `2i+1` and `2i+2`, and its parent is at `(i-1)/2`. Every parent is no larger than its children, and that is the only rule.
+A min-heap promises that the smallest element is always at the top. It's stored in a plain array. The children of position `i` are at `2i+1` and `2i+2`, and its parent is at `(i-1)/2`, rounded down. Every parent is no larger than its children, and that's the only rule.
 
 ```js
 class MinHeap {
@@ -60,11 +60,11 @@ console.log(heap.pop(), heap.pop(), heap.pop());
 1 2 3
 ```
 
-Three `pop` calls return 1, 2, 3 in order. Adding and taking each cost logarithmic time, far cheaper than sorting the whole list again every time.
+Three `pop` calls return 1, 2, 3 in order. Adding an element and taking one out each cost logarithmic time. That's far cheaper than sorting the whole list again every time.
 
 ## The top-k problem
 
-A heap is very useful for finding the k largest elements in a lot of data. Keep a min-heap of size k: each new element that is bigger than the top replaces it. At the end, the heap holds the k largest, and we never sorted everything.
+A heap is very handy when you want the k largest elements out of a lot of data. Keep a min-heap of size k. Each new element that's bigger than the top replaces the top. At the end, the heap holds the k largest, and you never sorted everything.
 
 ```js
 function topK(numbers, k) {
@@ -88,23 +88,22 @@ console.log(topK([4, 9, 1, 7, 3, 8, 2, 6], 3));
 [ 9, 8, 7 ]
 ```
 
-This example uses `sort` on a small array of size k for readability. With a real heap, each update is logarithmic in k. The idea is the same: memory is only as big as k, not as big as all the data, and that matters for a very large stream of data.
+To keep it readable, this example uses `sort` on a small array of size k. With a real heap, each update is logarithmic in k. The idea is the same either way: you only need memory for k elements, not for all the data. That matters when you're reading a very large stream.
 
 ## When to use a heap
 
-Use it when you repeatedly need the smallest or largest element while the data keeps changing: task schedulers, shortest path algorithms, and merging many sorted lists. For sorting once, a plain `sort` is simpler. Other languages have a built-in heap, but JavaScript doesn't, so you often write one or use a library.
+Use a heap when you need the smallest or largest element again and again while the data keeps changing. Task schedulers do this, and so do shortest path algorithms and code that merges many sorted lists. If you only sort once, a plain `sort` is simpler. Many languages come with a heap built in. JavaScript doesn't, so you'll often write one or use a library.
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent sorts all the data just to take a few top elements, ask whether a heap fits better. Also check its own heap implementation with a test that takes out every element and makes sure the order goes up.
+If an agent sorts all the data just to take a few top elements, ask whether a heap fits better. If it wrote its own heap, check it with a test that takes out every element and makes sure the order goes up.
 </Aside>
 
 ## Testing your own heap
 
-A heap goes wrong easily in one small detail, so test it in a way that catches that: insert many random numbers, take them all out one by one, then make sure the order goes up and the count matches what went in. A single test like that catches almost every index mistake in moving elements up and down.
+One small wrong detail is enough to break a heap, so use a test that catches it. Insert many random numbers, take them all out one by one, then check that the order goes up and that you got back as many as you put in. That single test catches almost every index mistake in the code that moves elements up and down.
 
 ## Summary
 
-- A heap keeps the smallest (or largest) element at the top, stored in an array.
-- Adding and taking the top cost logarithmic time.
-- For top-k, keep a heap of size k instead of sorting all the data.
-- Use it when you need a repeated extreme on changing data, not for sorting once.
+A heap keeps the smallest (or largest) element at the top, stored in an array. Adding an element and taking the top one cost logarithmic time. For top-k, keep a heap of size k instead of sorting all the data.
+
+Use a heap when you keep needing the smallest or largest element of data that changes. If you only sort once, you don't need one.

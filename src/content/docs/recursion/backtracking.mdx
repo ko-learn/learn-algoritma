@@ -7,19 +7,19 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Some problems have no direct formula: find a combination that meets a condition, build a schedule with no clashes, fill in a puzzle. Backtracking solves them by trying one choice, continuing, and if it hits a dead end, stepping back and trying another choice.
+Think about how you'd get through a maze. You pick a path, follow it, hit a wall, walk back to the last fork, and try the other way. Some problems are like that. There's no direct formula for finding a combination that meets a condition, building a schedule with no clashes, or filling in a puzzle. Backtracking solves them the same way: try one choice, continue, and if you hit a dead end, step back and try another.
 
 ![Illustration for the chapter Backtracking](../../../assets/chapter-art/recursion-backtracking.svg)
 
 ## The basic pattern
 
-At each step there are three things: choose one candidate, go deeper with that choice, then undo the choice to try the next candidate. Recursion suits this because "stepping back" happens automatically when the function returns.
+At each step you do three things: choose one candidate, go deeper with that choice, then undo the choice so you can try the next candidate. Recursion is a good match here, because "stepping back" happens on its own when the function returns.
 
 ![The steps of backtracking](../../../assets/diagrams/backtrack-flow.svg)
 
 ## Example: all subsets
 
-List every possible subset of three numbers. For each number there are two choices: include it or not.
+Let's list every possible subset of three numbers. For each number there are two choices: include it or leave it out.
 
 ```js
 function subsets(items) {
@@ -53,11 +53,11 @@ console.log(subsets([1, 2, 3]));
 ]
 ```
 
-The result is eight subsets, which is 2 to the power of 3. Notice `current.pop()`: that is the "step back" that undoes the choice before trying another branch. Forgetting this step is the most common backtracking bug, because the old choice leaks into the next branch.
+The result is eight subsets, which is 2 to the power of 3. Look at `current.pop()`. That's the "step back" that undoes the choice before you try another branch. Forgetting it is the most common backtracking bug, because the old choice then leaks into the next branch.
 
 ## Adding conditions and pruning
 
-Backtracking becomes useful when we prune branches that are certain to fail. For example: find combinations of numbers that add up to exactly 7. If the running sum already exceeds 7, there is no point continuing.
+Backtracking becomes really useful when you prune, which means you cut off branches that are certain to fail. Say you want combinations of numbers that add up to exactly 7. If the sum so far is already more than 7, there's no point in going on.
 
 ```js
 function combinationSum(candidates, target) {
@@ -89,23 +89,26 @@ console.log(combinationSum([2, 3, 6, 7], 7));
 [ [ 2, 2, 3 ], [ 7 ] ]
 ```
 
-Two combinations are found: 2+2+3 and 7. The line `if (value > remaining) continue` prunes branches that exceed the target. Without pruning, the program is still correct but explores far more possibilities.
+We find two combinations: 2+2+3 and 7. The line `if (value > remaining) continue` prunes every branch that goes over the target. Without pruning, the program is still correct, but it explores far more possibilities.
 
 ## Cost and limits
 
-Backtracking basically tries possibilities, so its cost can be exponential. It suits small to medium sizes. Good pruning decides whether it finishes in a second or in a day. If the problem has repeated subproblems, consider dynamic programming.
+At heart, backtracking tries possibilities, so its cost can be exponential. It's a good fit for small to medium sizes. How well you prune decides whether it finishes in a second or in a day. If the same subproblems come up again and again, consider dynamic programming.
 
 ## Steps for designing it
 
-Decide what one choice is, when a solution counts as complete, and when a branch can be dropped early. Write those three down as sentences before writing code. With them, the function almost writes itself.
+Before you write code, decide three things: what one choice is, when a solution is complete, and when you can drop a branch early. Write each of them down as a sentence. After that, the function almost writes itself.
 
 <Aside type="tip" title="If an AI agent does the work">
-Check two things in agent-written backtracking: the choice is undone (`pop` or equivalent) after the recursion, and the result is copied when saved (`[...current]`). Without a copy, every result points to the same array and ends up empty.
+Check two things in backtracking code from an agent. The choice must be undone (with `pop` or something equal to it) after the recursion, and the result must be copied when it's saved (`[...current]`). Without a copy, every result points to the same array and ends up empty.
 </Aside>
 
 ## Summary
 
-- Backtracking tries a choice, goes deeper, then undoes it and tries another.
-- Undoing the choice after the recursion is a must, otherwise results leak into other branches.
-- Pruning branches that are certain to fail is what makes it practical.
-- The cost can be exponential, so it suits small to medium sizes.
+Backtracking tries a choice, goes deeper, then undoes it and tries another. You must undo the choice after the recursion, otherwise it leaks into other branches.
+
+Pruning the branches that are certain to fail is what makes it practical. The cost can still be exponential, so use it for small to medium sizes.
+
+---
+
+**Reviewer's Note:** The text says the program is "still correct" without pruning. That is true for pruning in general, but not for this `combinationSum`. Its only stop condition is `remaining === 0`, so without the `value > remaining` check, `remaining` goes negative and the recursion never ends. Here the check is needed for the function to stop, and it saves work as well.

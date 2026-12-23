@@ -5,15 +5,15 @@ sidebar:
   order: 1
 ---
 
-Many problems that look like they need a loop inside a loop can be solved in one pass. The two patterns that help most often are two pointers and the sliding window.
+Imagine reading a long train timetable with two fingers, one at each end, and moving them toward each other until you find what you need. You never go back, so you read the whole page once. Many problems that look like they need a loop inside a loop can be solved in one pass like this. The two patterns that help most often are two pointers and the sliding window.
 
 ![Illustration for the chapter Two Pointers and Sliding Window](../../../assets/chapter-art/patterns-two-pointers-sliding-window.svg)
 
 ## Two pointers
 
-The idea: put two pointers at different positions and move them according to a condition, so you don't have to try every pair. This pattern suits sorted data. An example is finding two numbers whose sum equals a target.
+The idea is to put two pointers at different positions and move them according to a rule, so you don't have to try every pair. This pattern works well on sorted data. A good example is finding two numbers whose sum equals a target.
 
-One pointer starts at the left end and the other at the right end. If the sum is too small, move the left one to the right. If it is too big, move the right one to the left.
+One pointer starts at the left end and the other at the right end. If the sum is too small, move the left one to the right. If it's too big, move the right one to the left.
 
 ```js
 function pairSum(sorted, target) {
@@ -37,11 +37,11 @@ console.log(pairSum([1, 3, 4, 6, 8, 11], 100));
 null
 ```
 
-Each step moves one pointer, so the total is at most n steps, not n² pairs.
+Each step moves one pointer, so you take at most n steps in total. Trying every pair would mean around n² of them.
 
 ## Sliding window
 
-The sliding window is used for problems about consecutive pieces, like "the largest sum of three consecutive numbers". Instead of adding up every piece again, slide the window: add the element that comes in and subtract the element that goes out.
+The sliding window is for problems about neighboring elements, like "the largest sum of three consecutive numbers". You don't add up every group again from scratch. You slide the window: add the element that comes in and subtract the element that goes out.
 
 ```js
 function maxWindow(nums, k) {
@@ -62,11 +62,11 @@ console.log(maxWindow([2, 1, 5, 1, 3, 2], 3));
 9
 ```
 
-The best window is 5, 1, 3 with a sum of 9. The cost is O(n), while re-adding every window is O(n × k).
+The best window is 5, 1, 3 with a sum of 9. The cost is O(n), while adding up every window again would be O(n × k).
 
 ## A window whose size changes
 
-A window doesn't have to be a fixed size. The classic example: the longest substring with no repeated characters. The right end keeps moving forward, and the left end moves forward only when there is a duplicate character.
+A window doesn't have to keep a fixed size. The classic example is the longest substring with no repeated characters. The right end keeps moving forward, and the left end only moves forward when there's a duplicate character.
 
 ```js
 function longestUnique(text) {
@@ -91,15 +91,16 @@ console.log(longestUnique('abcabcbb'), longestUnique('bbbb'));
 3 1
 ```
 
-Although there is a `while` inside a `for`, each character enters and leaves the window at most once, so the total is still O(n).
+There's a `while` inside a `for`, so you might expect O(n²). But each character enters the window at most once and leaves it at most once, so the total is still O(n).
 
 ## When these patterns fit
 
-These two patterns fit when the answer can be built from adjacent pieces or from the two ends of sorted data. A helpful question: can the result at one position be reused for the next position? If yes, slide a window. If the data isn't sorted and the order doesn't matter, the `Map` from the next chapter is usually a better fit. If the order of the original elements must be kept, don't sort first, because that loses position information. When reviewing agent code, also ask what happens if the window is longer than the data or the data is empty, because those two edge cases are often missed.
+These two patterns fit when you can build the answer from neighboring pieces, or from the two ends of sorted data. Ask yourself: can I reuse the result at one position for the next position? If yes, slide a window. If the data isn't sorted and the order doesn't matter, the `Map` from the next chapter is usually a better fit. If you must keep the order of the original elements, don't sort first, because then you lose the positions.
+
+When you review agent code, also ask what happens if the window is longer than the data, or if the data is empty. People often miss those two edge cases.
 
 ## Summary
 
-- Two pointers move two pointers according to a condition, and suit sorted data.
-- A sliding window updates the result by adding the element that comes in and subtracting the one that goes out.
-- A window may change size, as long as each element enters and leaves at most once.
-- If you see a nested loop over sequential data, try these patterns first.
+With two pointers, you move two positions according to a rule, and it works well on sorted data. A sliding window updates its result by adding the element that comes in and subtracting the one that goes out. The window may change size, as long as each element enters and leaves at most once.
+
+If you see a nested loop over data in a sequence, try these patterns first.

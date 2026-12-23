@@ -5,13 +5,13 @@ sidebar:
   order: 2
 ---
 
-Stacks and queues aren't new types in JavaScript. Both are rules for using an array: from which end data goes in and comes out.
+You already use both of these every day. A pile of plates is a stack: you take the one you put down last. A line at the shop is a queue: whoever came first is served first. They aren't new types in JavaScript. Both are just rules for using an array, and the rule says at which end data goes in and comes out.
 
 ![Illustration for the chapter Stacks and Queues](../../../assets/chapter-art/structures-stacks-queues.svg)
 
 ## Stack: last in, first out
 
-Picture a pile of plates: you put on and take off from the top. In an array, `push` puts on and `pop` takes off, both O(1). Stacks show up in undo buttons, the history of function calls, and checking balanced brackets.
+With a pile of plates, you put plates on the top and take them off the top. In an array, `push` puts one on and `pop` takes one off, and both are O(1). You'll find stacks behind undo buttons, in the history of function calls, and in code that checks for balanced brackets.
 
 The example below checks whether the brackets in a string are balanced.
 
@@ -37,11 +37,11 @@ true
 false
 ```
 
-Every opening bracket goes onto the stack. When a closing bracket appears, the one on top of the stack must be its partner.
+Every opening bracket goes onto the stack. When a closing bracket appears, the bracket on top of the stack must be its partner.
 
 ## Queue: first in, first out
 
-A queue works like a checkout line. Data goes in at the back and comes out at the front. With an array, `push` is for going in and `shift` is for coming out. Queues are used for task lines and for walking graphs, which you meet in the BFS chapter.
+A queue works like a checkout line. Data goes in at the back and comes out at the front. With an array, you use `push` to go in and `shift` to come out. Queues are used for lines of tasks and for walking through graphs, which you'll meet in the BFS chapter.
 
 ```js
 const queue = [];
@@ -62,7 +62,7 @@ task B
 
 ## The trap: shift is expensive
 
-In an array, `shift` moves all the remaining elements, so its cost is O(n) in the usual case. For a small queue you won't notice. For a queue of tens of thousands of elements, use a head index as a marker.
+In an array, `shift` moves all the elements that are left, so it usually costs O(n). In a small queue you won't notice. For a queue with tens of thousands of elements, keep an index that marks where the head is.
 
 ```js
 class Queue {
@@ -93,15 +93,16 @@ console.log(q.shift(), q.size);
 1 1
 ```
 
-This version moves nothing, so `shift` stays O(1). The downside is that the memory of old elements is only freed when the array is rebuilt, so for a queue that runs for a long time you need to clean it up now and then.
+This version moves nothing, so `shift` stays O(1). It has a downside: the memory of old elements is only freed when you rebuild the array. For a queue that runs for a long time, you need to clean it up now and then.
 
 ## Choosing between the two
 
-The question is simple: which work should be finished first, the newest or the oldest? If the newest, that is a stack, for example the page history in a browser or actions that can be undone. If the oldest, that is a queue, for example tasks waiting for a worker or requests waiting for their turn. There is also the priority queue, which hands out elements by how important they are, not by the order they came in. JavaScript has no such structure built in, but for small data you can build one from a sorted array.
+The question is simple: which work should be finished first, the newest or the oldest? If it's the newest, you want a stack. Examples are the page history in a browser and actions you can undo. If it's the oldest, you want a queue, like tasks waiting for a worker or requests waiting for their turn.
+
+There's also the priority queue, which hands out elements by how important they are, not by when they came in. JavaScript doesn't have one built in, but for small data you can build one from a sorted array.
 
 ## Summary
 
-- Stack: last in, first out, with `push` and `pop` at O(1).
-- Queue: first in, first out, with `push` and `shift`.
-- `shift` on a large array can be O(n), so for a big queue use a head index.
-- A stack suits undo and balanced brackets, and a queue suits task lines and BFS.
+A stack is last in, first out, with `push` and `pop` at O(1). A queue is first in, first out, with `push` and `shift`. Since `shift` on a large array can be O(n), use a head index for a big queue.
+
+Reach for a stack when you need undo or balanced brackets, and for a queue when you have a line of tasks or need BFS.

@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Greedy algorithms work simply: at every step, take the choice that looks best right now, and never look back. If the problem fits, the result is fast and optimal. If it doesn't, the result looks convincing but is wrong.
+Picture hiking up a mountain in fog. At every fork you take the path that goes up the most, and you never turn back. On some mountains that gets you to the top. On others it leaves you on a small hill. A greedy algorithm works like that: at every step it takes the choice that looks best right now, and never looks back. If the problem fits, the result is fast and optimal. If it doesn't, the result looks convincing but is wrong.
 
 ![Illustration for the chapter Greedy Algorithms](../../../assets/chapter-art/patterns-greedy.svg)
 
 ## A good fit: meeting schedules
 
-You have one room and many meeting requests with start and end times. The goal is to fit in as many meetings as possible. The greedy strategy that is proven correct: sort by end time, then take the next meeting that starts after the last meeting taken has ended.
+You have one room and many meeting requests, each with a start and an end time. You want to fit in as many meetings as possible. There's a greedy strategy that is proven to be correct: sort by end time, then keep taking the next meeting that starts after the last one you took has ended.
 
 ![The steps of a greedy algorithm](../../../assets/diagrams/greedy-flow.svg)
 
@@ -42,11 +42,11 @@ console.log(chosen);
 [ 'B', 'C', 'D' ]
 ```
 
-Picking the one that ends earliest leaves the most room for the next meetings, and that is the intuitive reason. If we sort by start time or by shortest duration instead, the result can be fewer meetings.
+Why does it work? The meeting that ends earliest leaves the most room for the ones after it. If you sort by start time or by shortest duration instead, you can end up with fewer meetings.
 
 ## When greedy misleads: coin change
 
-Making change with as few coins as possible seems to suit greedy: always take the largest coin that still fits. With the coins 1, 5, 10, 25 that is correct. But with other coin values, it can be wrong.
+Giving change with as few coins as possible looks like a good fit for greedy: always take the largest coin that still fits. With the coins 1, 5, 10, 25 that's correct. But with other coin values, it can be wrong.
 
 ```js
 function greedyCoins(amount, coins) {
@@ -82,19 +82,18 @@ greedy: [ 4, 1, 1 ]
 optimal: 2
 ```
 
-For 6 with coins 1, 3, 4, greedy takes 4, then 1 and 1, which is three coins. Yet 3 and 3 is only two coins. The best choice right now (the coin 4) closes the road to the best answer. For a case like this, the dynamic programming covered in another chapter is the right tool.
+To make 6 with coins 1, 3, 4, greedy takes 4, then 1 and 1. That's three coins, but 3 and 3 needs only two. The best choice right now (the coin 4) blocks the way to the best answer. For a case like this, the right tool is dynamic programming, which has its own chapter.
 
 ## How to judge whether greedy is safe
 
-Greedy is correct when the best local choice can always be part of an optimal solution. That has to be proven or checked against comparison examples, not assumed. A practical way: compare the greedy result with a solution that is certain to be right (for example trying every possibility) on lots of small data. If even one case differs, greedy doesn't fit.
+Greedy is correct when the best local choice can always be part of an optimal solution. You can't just assume that. You have to prove it or check it against examples. A practical way is to take lots of small inputs and compare the greedy result with a solution that is certain to be right, for example one that tries every possibility. If even one case differs, greedy doesn't fit.
 
 <Aside type="tip" title="If an AI agent does the work">
-Agents like greedy because it is short. For an optimization problem, ask it to explain why the local choice is safe, or test against a brute force comparison on small input before you trust the result.
+Agents like greedy because it's short. For an optimization problem, ask the agent to explain why the local choice is safe. Or, before you trust the result, test it against a brute force version on small input.
 </Aside>
 
 ## Summary
 
-- Greedy picks the best option now at each step, without going back.
-- It suits problems like meeting scheduling, sorted by end time.
-- In coin change with certain denominations, greedy can be wrong, and DP is correct.
-- Test greedy against a comparison that is certain to be right on small input.
+Greedy picks the best option at each step and never goes back. It fits problems like meeting scheduling, sorted by end time. In coin change with certain coin values, greedy can be wrong while DP (dynamic programming) is correct.
+
+Before you rely on greedy, test it on small input against a version that is certain to be right.

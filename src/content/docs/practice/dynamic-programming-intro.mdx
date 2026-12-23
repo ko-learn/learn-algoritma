@@ -5,13 +5,13 @@ sidebar:
   order: 1
 ---
 
-Many problems break into the same subproblems and compute them again and again. Dynamic programming stores the answers to those subproblems so each one only needs to be computed once.
+Suppose someone asks you for 1+1+1+1+1+1+1+1. You count and say 8. Then they add another +1, and you say 9 right away. You didn't count again, because you remembered the last answer. Dynamic programming is that trick applied to code. Many problems break into the same subproblems and compute them again and again. If you store each answer, you only compute it once.
 
 ![Illustration for the chapter Memoization and an Introduction to Dynamic Programming](../../../assets/chapter-art/practice-dynamic-programming-intro.svg)
 
 ## Recursion that recomputes
 
-The Fibonacci sequence is easy to write recursively, but each call calls its two children, which compute most of the same things. The number of calls grows exponentially. This example compares it with a version that records results in a `Map`.
+The Fibonacci sequence is easy to write with recursion, but each call makes two more calls, and those two compute most of the same things. The number of calls grows exponentially. This example compares that with a version that records its results in a `Map`.
 
 ```js
 let naiveCalls = 0;
@@ -40,13 +40,13 @@ console.log(fibMemo(20), memoCalls);
 6765 39
 ```
 
-The result is the same, but 21,891 calls drop to 39. For n = 40, the first version needs more than 300 million calls, while the memoized version stays at about 80.
+The result is the same, but 21,891 calls drop to 39. For n = 40, the first version needs more than 300 million calls, while the version with the `Map` stays at about 80.
 
 ## Top-down, or the reverse
 
-What we just did is called memoization: ordinary recursion with notes added. The alternative is bottom-up, which fills a table from the smallest subproblem to the biggest with a loop. This version is free of the call stack limit.
+What you just saw is called memoization: ordinary recursion that keeps notes. You can also go the other way, bottom-up. There you use a loop to fill a table from the smallest subproblem to the biggest. This version never runs into the call stack limit.
 
-The minimum coin problem is a good example. Given coin values and an amount of money, what is the fewest coins needed? The table `dp[a]` stores the answer for amount `a`.
+The minimum coin problem is a good example. You get a set of coin values and an amount of money. What is the fewest coins you need? The table `dp[a]` stores the answer for the amount `a`.
 
 ```js
 function minCoins(coins, amount) {
@@ -71,19 +71,20 @@ console.log(minCoins([1, 3, 4], 6));
 2
 ```
 
-The third result shows why this problem can't be solved by "take the biggest coin first". For 6 with coins 1, 3, and 4, the greedy way gives 4 + 1 + 1 (three coins), while the best answer is 3 + 3 (two coins). The table checks every possibility systematically.
+The third result shows why "take the biggest coin first" doesn't solve this problem. For 6 with coins 1, 3, and 4, the greedy way gives 4 + 1 + 1 (three coins), while the best answer is 3 + 3 (two coins). The table checks every possibility in a fixed order, so it can't miss the better one.
 
 ## When dynamic programming fits
 
-Look for two signs: the problem can be split into subproblems of the same shape, and those subproblems show up repeatedly. If either one is missing, memoization doesn't help. The cost of the bottom-up version above is O(amount × number of coin types).
+Look for two signs. You can split the problem into subproblems of the same shape, and those subproblems come up more than once. If either sign is missing, memoization doesn't help. The bottom-up version above costs O(amount × number of coin types).
 
 ## The limits of memoization
 
-Memoization trades memory for time, so the notes can balloon. A function called with many different arguments will store all of them, and a `Map` that is never cleaned becomes a slow memory leak. Consider whether the function is pure, too: a stored result is only correct if the same input always gives the same output. A function that reads the clock or a database isn't suited to being cached this way.
+Memoization trades memory for time, so your notes can grow very large. A function that's called with many different arguments stores all of them, and a `Map` that nobody ever cleans up becomes a slow memory leak.
+
+Also ask whether the function is pure. A stored result is only correct if the same input always gives the same output. If a function reads the clock or a database, don't cache it this way.
 
 ## Summary
 
-- Recursion that recomputes the same subproblems can grow exponentially.
-- Memoization stores the result of each subproblem in a `Map` so it is computed once.
-- Bottom-up fills a table with a loop and is free of the call stack limit.
-- A greedy strategy isn't always optimal, but dynamic programming checks every possibility in a structured way.
+Recursion that computes the same subproblems again can grow exponentially. Memoization stores the result of each subproblem in a `Map`, so it's computed only once. The bottom-up way fills a table with a loop and has no trouble with the call stack limit.
+
+A greedy strategy isn't always optimal, but dynamic programming checks every possibility in an organized way.

@@ -7,13 +7,13 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Recursion is a function that calls itself to solve a smaller version of the same problem. There are two keys: when to stop, and how to get smaller.
+Think of a set of nesting dolls. To find the smallest one, you open a doll, and inside is the same problem, only smaller. You stop when a doll doesn't open anymore. Recursion is a function that calls itself to solve a smaller version of the same problem. You need to know two things: when to stop, and how to make the problem smaller.
 
 ![Illustration for the chapter Recursion Basics](../../../assets/chapter-art/recursion-recursion-basics.svg)
 
 ## The base case and the recursive step
 
-Every recursive function needs a base case, the simplest situation whose answer is known right away, and a recursive step that shrinks the problem toward that base case. The factorial of n is n times the factorial of n-1, and the factorial of 1 is 1.
+Every recursive function needs a base case and a recursive step. The base case is the simplest situation, where you know the answer right away. The recursive step makes the problem smaller, so it moves toward the base case. For example, the factorial of n is n times the factorial of n-1, and the factorial of 1 is 1.
 
 ```js
 function factorial(n) {
@@ -28,11 +28,11 @@ console.log(factorial(5), factorial(10));
 120 3628800
 ```
 
-When `factorial(5)` runs, it waits for `factorial(4)`, which waits for `factorial(3)`, and so on until `factorial(1)` answers. Then those answers are multiplied one by one on the way back.
+When `factorial(5)` runs, it waits for `factorial(4)`, which waits for `factorial(3)`, and so on until `factorial(1)` answers. Then the answers are multiplied one by one on the way back.
 
 ## The call stack has a limit
 
-Every call that isn't finished yet is kept on the call stack, and the size of that stack is limited. Recursion whose base case is never reached fills the stack until JavaScript throws a `RangeError`.
+Every call that hasn't finished yet stays on the call stack, and that stack has a limited size. If the recursion never reaches its base case, it fills the stack until JavaScript throws a `RangeError`.
 
 ```js
 function down(n) {
@@ -50,11 +50,11 @@ try {
 true Maximum call stack size exceeded
 ```
 
-So recursion on data whose depth can reach tens of thousands, for example a very long list, risks overflowing. For a case like that, use a loop with a stack you build yourself.
+So recursion is risky on data that can be tens of thousands of levels deep, for example a very long list. It can overflow the stack. In a case like that, use a loop with a stack you build yourself.
 
 ## Recursion suits nested data
 
-Recursion is most natural for data with a repeating shape: folders inside folders, comments replying to comments, or arrays inside arrays. Flattening a nested array makes a compact example.
+Recursion feels most natural on data that repeats its own shape: folders inside folders, comments replying to comments, or arrays inside arrays. Flattening a nested array makes a short example.
 
 ```js
 function flatten(items) {
@@ -68,19 +68,18 @@ console.log(flatten([1, [2, [3, [4]], 5]]));
 [ 1, 2, 3, 4, 5 ]
 ```
 
-Every element that is an array is sent into `flatten` again, and ordinary elements are wrapped into a one-item array. The base case is implied: an array that contains no other arrays triggers no new call.
+Every element that is an array goes into `flatten` again, and every ordinary element is wrapped into a one-item array. You don't see the base case written out, but it's there: an array that contains no other arrays triggers no new call.
 
 <Aside type="tip" title="If an AI agent does the work">
-When an agent writes a recursive function, check two things: is the base case really reached for every input, and how deep is the worst data in production. Test with empty input and with very deep input.
+When an agent writes a recursive function, check two things. Does every input really reach the base case? And how deep is the worst data in production? Test it with empty input and with very deep input.
 </Aside>
 
 ## Tail recursion and its alternatives
 
-Some languages optimize tail recursion, a recursive call that is the last thing the function does, so the stack doesn't grow. Node.js doesn't do that, so don't rely on it. If the depth can be big, rewrite it with a loop and your own stack. The result is the same, but the limit is set by ordinary memory, not by the size of the call stack.
+A tail call is a recursive call that is the very last thing a function does. Some languages optimize it so the stack doesn't grow. Node.js doesn't, so don't rely on it. If the depth can get big, rewrite the function with a loop and your own stack. You get the same result, but the limit is now ordinary memory, not the size of the call stack.
 
 ## Summary
 
-- A recursive function needs a base case and a step that shrinks the problem.
-- Every call uses the call stack, and a full stack throws a `RangeError`.
-- Recursion suits nested data like folders, comments, and arrays inside arrays.
-- For very large depth, replace it with a loop and your own stack.
+A recursive function needs a base case and a step that makes the problem smaller. Every call takes space on the call stack, and a full stack throws a `RangeError`.
+
+Recursion is a good fit for nested data like folders, comments, and arrays inside arrays. If the depth can get very large, replace it with a loop and your own stack.

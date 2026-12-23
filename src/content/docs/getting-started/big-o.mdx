@@ -7,15 +7,15 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Two pieces of code can both be correct, yet one finishes in a blink and the other leaves a server out of breath once the data grows. Big-O is the language for telling them apart.
+Say you're looking for a friend's name on a guest list. With ten guests it doesn't matter how you search. With a million guests it matters a lot. Code works the same way. Two pieces of code can both be correct, yet one finishes in a blink while the other brings a server to its knees once the data grows. Big-O is the language we use to tell them apart.
 
 ![Illustration for the chapter Big-O: Measuring Growth](../../../assets/chapter-art/getting-started-big-o.svg)
 
 ## Measure growth, not seconds
 
-Big-O answers one question: if there is ten times more data, how many times more steps does it take? Seconds depend on the machine and its load at the time, but the number of steps can be counted and compared anywhere.
+Big-O answers one question: if there's ten times more data, how many times more steps does the code take? Seconds depend on the machine and on how busy it is at that moment. The number of steps is something you can count and compare anywhere.
 
-This example counts the steps of a single loop and a nested loop.
+This example counts the steps of a single loop and of a nested loop.
 
 ```js
 function linear(n) {
@@ -43,11 +43,11 @@ for (const n of [10, 100, 1000]) {
 1000 1000 1000000
 ```
 
-A single loop grows in a straight line: ten times the data, ten times the steps. This is called O(n). A nested loop grows quadratically: ten times the data, a hundred times the steps. This is O(n²). At a thousand items both still feel light, but at a million items the nested loop means a trillion steps.
+A single loop grows in a straight line: ten times the data, ten times the steps. We call this O(n). A nested loop grows quadratically: ten times the data, a hundred times the steps. That's O(n²). At a thousand items both still feel light. At a million items, the nested loop means a trillion steps.
 
 ## Constants are dropped
 
-Code with two loops one after the other runs 2n steps, but Big-O still writes it as O(n). Only the shape of the growth matters, not the number in front. Smaller terms are dropped too: n² + n is still O(n²), because when n is large, n² dominates.
+Code with two loops, one after the other, runs 2n steps, but in Big-O we still write O(n). Only the shape of the growth matters, not the number in front. We drop the smaller terms too. n² + n is still O(n²), because when n is large, n² is so big that you barely notice the extra n.
 
 ```js
 function twoLoops(n) {
@@ -66,7 +66,7 @@ console.log(twoLoops(10), twoLoops(1000));
 
 ## Logarithms: cutting in half
 
-There is a class that grows very slowly, O(log n). It shows up when each step throws away half of the data. A thousand items take about ten steps, and a million items take about twenty.
+Some code grows very slowly, and we write that as O(log n). You'll see it when each step throws away half of the data. A thousand items take about ten steps, and a million items take about twenty.
 
 ```js
 function halvings(n) {
@@ -86,16 +86,15 @@ console.log(halvings(8), halvings(1024), halvings(1_000_000));
 ```
 
 <Aside type="caution" title="Big-O is not a verdict">
-Big-O only speaks about big data. With small data, simple O(n²) code is sometimes faster than complicated O(n log n) code. Measure first, as in the next chapter.
+Big-O only tells you about big data. With small data, simple O(n²) code is sometimes faster than complicated O(n log n) code. Measure first, as you'll do in the next chapter.
 </Aside>
 
 <Aside type="tip" title="If an AI agent does the work">
-When an agent writes a function that processes a list, ask how big that list gets in production. Then look for a loop inside a loop, and for calls like `includes` or `indexOf` inside a loop. Those are hidden O(n²).
+When an agent writes a function that works on a list, ask how big that list gets in production. Then look for a loop inside a loop, and for calls like `includes` or `indexOf` inside a loop. Those are hidden O(n²).
 </Aside>
 
 ## Summary
 
-- Big-O measures how fast the number of steps grows as the data gets bigger, not how long it takes in seconds.
-- A single loop is O(n), a nested loop is O(n²), and repeated halving is O(log n).
-- Constants and smaller terms are dropped, because the shape of the growth is what decides.
-- On small data, code that is more complex in theory isn't necessarily slower. Measure before you decide.
+Big-O measures how fast the number of steps grows as the data gets bigger. It doesn't tell you how long the code takes in seconds. A single loop is O(n), a nested loop is O(n²), and cutting in half again and again is O(log n). We drop constants and smaller terms, because the shape of the growth is what decides.
+
+On small data, code that looks worse on paper isn't always slower. Measure before you decide.
